@@ -1,209 +1,145 @@
-# Shazil + Vlad: parallel plan for verification V1
+# Marginalia — plan and workstreams
 
-## Shared target
+Three of us are building this together. This file explains what we're building
+and splits the work so all three can move in parallel without waiting on each
+other (a few short handoffs are fine).
 
-**First release: paper → cited strategy → independently checked backtests →
-clear report → human-reviewed registry.**
+## The problem we're solving
 
-Alpaca paper fund stays later destination. Vlad owns interpretation. Shazil owns
-backtesting reliability and evaluation, then portfolio/trading. Strong engine
-work now means owning correct adapters and tests around reusable infrastructure,
-not necessarily writing every simulator from scratch.
+- Thousands of trading-strategy papers are published every year, each claiming "this works."
+- Checking whether a paper is actually true takes a skilled quant days, and papers usually hide key details (timing, universe, costs, data).
+- AI can now write a backtest in minutes, but the output usually *looks* convincing while secretly using future data, the wrong stocks, or rules the paper never stated.
+- **A pretty backtest is easy. A trustworthy one is hard. We build the thing that proves whether it's trustworthy.**
 
-🟢 Existing narrow component. 🟡 Started/experimental. ⚪ Needed.
-See [system guide](AI_NATIVE_HEDGE_FUND.md) for full scope and status.
+## How we're solving it
 
-## Two workstreams
+- You give Marginalia a paper. It reads the paper, extracts the exact rules with citations, and runs a real backtest.
+- The AI only *interprets* the paper. Tested, deterministic code does the actual math, so the numbers are reliable, not made up by a chatbot.
+- A router agent first decides which known strategy family the paper fits, and honestly says "none fit" instead of forcing a wrong answer.
+- Every rule links back to the paper; assumptions and unknowns are labeled, never silently filled in.
 
-| Vlad: understand and implement research faithfully | Shazil: independently test and judge evidence |
-| --- | --- |
-| 🟡 Read PDFs, tables, equations and appendices with source locations. | 🟡 Evaluate LEAN primary adapter and independent second engine. |
-| 🟡 Extract rules, parameters and data needs without silent substitutions. | 🟡 Supply point-in-time datasets and explicit execution assumptions. |
-| 🟡 Record facts, assumptions, missing details and worked examples. | 🟡 Validate cash/holdings accounting, timing, fills and costs. |
-| 🟡 Produce candidate signal/strategy logic through agreed interface. | ⚪ Build independently implemented reference and trade-level comparison. |
-| 🟡 Verify candidate against original source; fix fidelity errors. | 🟡 Build bias, robustness, statistics and economic checks. |
-| ⚪ Evaluate extraction accuracy and abstention on fixed paper set. | 🟡 Build scorecard, reproducible run records and registry. |
-| ⚪ Later: automate discovery and broaden research inputs. | ⚪ Later: portfolio, risk, Alpaca paper operations and feedback. |
+## What we've done so far
 
-Vlad is not responsible for brokerage, portfolio or engine accounting. Shazil
-does not silently reinterpret paper to make it run. Shared decisions: first
-supported market, handoff fields, benchmark cases and acceptance rules.
+- A deterministic backtest engine covering 6 strategy families, with no look-ahead (decisions use only data available at the time).
+- Validated strategy spec (Pydantic), cached market data, performance metrics, and basic position sizing.
+- AI agents: read a PDF, route it to a strategy family, extract the rules, and turn a user's goals into a risk profile.
+- Everything wired together: a LangGraph pipeline, a FastAPI service, and a CLI.
+- **91 automated tests** passing (offline, mocked LLM + synthetic/cached data), plus a proven live run on real papers via the Nebius models.
+- Clean, single-project repo synced to GitHub with CI.
 
-## How to work without waiting for each other
+## What's still missing (the road to the dream)
 
-Vlad starts with papers and mock engine responses. Shazil starts with manually
-written specs and tiny known-answer datasets. Join at versioned handoff contract.
+The dream: Marginalia reliably tells you which published strategies are real,
+runs the survivors as a paper fund, and becomes a product people pay for. To get
+there:
+
+**Trust the result (core product)**
+- Second, independent backtest engine that re-implements each strategy; compare the two trade-by-trade (agreement is the real evidence).
+- Point-in-time data: historical index membership, delistings, corporate actions, so old tests never use information that didn't exist yet.
+- Deeper accounting: cash, shares, fees, splits/dividends, fills, warm-up, exact order/signal timing — all verified on hand-calculated cases.
+- Robustness and bias checks: nearby parameters, other time periods, realistic costs, multiple-trial / overfitting detection, "is it just market beta?" checks.
+- A scorecard: separate pass / fail / unknown for each question (fidelity, data, no look-ahead, replication, engine agreement, robustness, economic sense).
+- A registry: store every paper's result — verified, rejected, blocked, or failed — with evidence, versions, and full audit trail. Failures are kept and explained.
+
+**Read papers better**
+- Full-document reading (equations, tables, appendices) instead of truncating long papers.
+- Source library: store each paper's URL, version, hash; detect duplicates.
+- Measure extraction accuracy on a fixed paper set; make the AI abstain when unsure.
+- Expand the template library (more strategy families) with a safe path for proposing new ones.
+
+**Prove it at scale**
+- A frozen 20-paper benchmark where every case is verified, rejected, or explicitly blocked (the credibility milestone).
+- Known-bug tests: inject mistakes and confirm the system catches them.
+- Reliability: retry/resume jobs, cap model costs, isolate any generated code, keep immutable run artifacts.
+
+**Turn it into a fund and a product**
+- Portfolio construction from approved strategies with risk limits.
+- Alpaca **paper** trading; compare live behavior vs backtest; feed lessons back into research.
+- Automatic discovery of new papers.
+- A clean report UI / dashboard that a fund or analyst would actually read.
+- Packaging and go-to-market: API or product for small funds, RIAs, family offices, and indie quants; pricing; design partners.
+- Much later, and only after ~a year of real paper-trading track record: a decision about real capital.
+
+---
+
+# Workstreams
+
+Three roles. We assign names on the call. Each role can make progress on its own;
+the few hard dependencies are called out under "Depends on / hands off."
+
+The shared contract that lets us work in parallel is the **StrategySpec** (the
+structured, cited description of a strategy). Person A produces it, Person B
+consumes it, Person C measures and presents it. As long as the spec format is
+agreed, all three can work at once against examples and mocks.
+
+## Person 1 — Research & extraction (turn papers into cited specs)
+
+Owns: reading papers and producing a faithful, cited `StrategySpec`.
+
+- Read a paper fully (equations, tables, appendices); mark unreadable/missing parts.
+- Write the exact rules: signals, universe, rebalance, parameters, entry/exit — with a page/quote/equation for each.
+- Clearly separate quoted facts vs assumptions vs unknowns; never invent parameters.
+- Improve the extraction agent + router so they map papers to the right strategy family and abstain when unsure.
+- Improve PDF reading so long papers aren't truncated; build the source library (URL, version, hash, duplicate detection).
+- Build an extraction-accuracy test set: measure missing rules, wrong formulas, bad citations (keep answers hidden from tuning).
+- Can start immediately on: `marginalia/agents/`, `marginalia/ingest/`, the PDFs in `data/papers/`.
+- Depends on / hands off: delivers specs to Person 2; asks Person 3 whether required data exists before committing to a paper.
+
+## Person 2 — Engine & verification (run strategies correctly, twice)
+
+Owns: turning a spec into a correct backtest, and the independent second engine.
+
+- Harden the deterministic engine's accounting: cash, shares, fees, splits/dividends, fills, warm-up, exact timing.
+- Build correctness tests on tiny hand-calculated cases where the right answer is known.
+- Build the **independent second implementation** and compare it to the primary trade-by-trade (kept blind to the primary's code/results until comparison).
+- Define and enforce comparison tolerances; classify any divergence (invalid spec, missing data, engine mismatch, etc.).
+- Add robustness/bias checks: parameter sensitivity, other periods, realistic costs, overfitting detection, beta/exposure checks.
+- Can start immediately on: `marginalia/engine/`, `marginalia/data/`, `tests/`, using hand-written specs and tiny datasets (no need to wait for real papers).
+- Depends on / hands off: consumes specs from Person 1; gives run results + comparisons to Person 3.
+
+## Person 3 — Data, evaluation & product surface (prove it and show it)
+
+Owns: trustworthy data, the scorecard/registry, and how results are presented.
+
+- Supply point-in-time data: historical index membership, delistings, corporate actions, availability timestamps.
+- Build the **scorecard** (pass / fail / unknown per question) and the **registry** (every result stored with evidence, versions, audit trail).
+- Build the reproducible run record: logs, data hashes, model/prompt versions, retries, engine versions.
+- Assemble and freeze the 20-paper benchmark; run known-bug injection tests to measure how often we catch mistakes.
+- Build the report UI / API surface a fund or analyst would actually use; start shaping packaging and first design-partner conversations.
+- Can start immediately on: data adapters in `marginalia/data/`, the API in `marginalia/api/`, and a standalone scorecard/registry module + schema.
+- Depends on / hands off: needs run results from Person 2 to fill the scorecard; needs the spec format from Person 1 to display provenance.
+
+## How the three fit together
 
 ```mermaid
 flowchart LR
-    V[Vlad: source, cited spec, candidate] --> C[Frozen strategy contract]
-    C --> A[Primary implementation]
-    C --> B[Independent reference implementation]
-    A --> S[Shazil: compare and evaluate]
-    B --> S
-    S --> R[Scorecard and reviewed registry]
-    S --> F[Structured fidelity questions]
-    F --> V
+    P1[Person 1\npaper to cited spec] --> SPEC[(StrategySpec\nshared contract)]
+    SPEC --> P2[Person 2\nprimary + independent engines]
+    P3DATA[Person 3\npoint-in-time data] --> P2
+    P2 --> P3[Person 3\nscorecard + registry + report]
+    SPEC --> P3
+    P3 -. fidelity questions .-> P1
 ```
 
-Reference implementation sees frozen specification and source, but not primary
-code or results until it is complete. Vlad's source review remains necessary:
-two engines can agree on incorrectly extracted rule.
+- Agree the spec format early; after that, all three work in parallel.
+- Person 2 and Person 3 don't wait on real papers — they use hand-written specs and small known-answer datasets until Person 1's specs arrive.
+- Two engines agreeing is evidence, not proof: Person 1's source review still matters, because both engines can faithfully run a wrongly-extracted rule.
 
-## Handoff: what each person delivers
+## Working agreement (branches & merges)
 
-| Vlad supplies | Shazil uses it for |
-| --- | --- |
-| Schema version, strategy ID/revision and parent IDs | Track exact strategy and every later variant. |
-| Source URL, document hash, version/publication date | Reproduce input and distinguish time periods. |
-| Source quote/page/equation for each rule | Review fidelity. |
-| Universe definition and selection time | Avoid today's survivors in historical tests. |
-| Data fields, units, frequency and availability delay | Check feasibility and temporal integrity. |
-| Signal formula, entry/exit, rebalance and position intent | Implement exact behavior. |
-| Signal timestamp and execution rule | Resolve which price/order is actually possible. |
-| Fixed paper parameters and separately labeled variants | Separate replication from research optimization. |
-| Assumptions, unknowns and unsupported requirements | Block, clarify or label adaptation explicitly. |
-| Worked examples and expected decisions | Validate interpretation without chasing returns. |
-| Paper-reported results with dates/definitions | Compare replication on like-for-like basis. |
-| Candidate code hash, when generated | Identify exact primary implementation. |
-
-Existing `StrategySpec` is starting point, not finished general contract.
-Extend through explicit versioned migration; preserve raw extraction before
-normalization. Do not silently drop unknown fields or insert undocumented defaults.
-
-**Shazil returns:** run ID; spec/code/data/engine versions; actual timing/cost
-assumptions; signals/orders/fills/holdings; comparable metrics; scorecard;
-divergences; errors; human-review outcome. Every finding links to source,
-code or log evidence.
-
-Data/code blockers use explicit categories: invalid spec, missing data,
-unsupported capability, source ambiguity, implementation mismatch, engine
-divergence, failed validation. No one converts unknown to pass.
-
-**Boundary:** strategy proposes signals/positions; engine calculates cash, fills,
-fees and returns. Generated code never supplies authoritative accounting and
-never receives broker credentials. Use restricted execution, runtime budgets
-and immutable artifacts.
-
-## Phases and acceptance gates
-
-These are deliverables, not guaranteed weekly timelines.
-
-| Phase | Vlad | Shazil | Gate |
-| --- | --- | --- | --- |
-| 0: scope | Annotate three candidate papers; inspect X2Strategy contract/pitfalls. | Test LEAN setup, custom-data input and log export; assess second engine. | Freeze first market, data access, schemas, assumptions and budget. |
-| 1: known answers | Deliver full cited spec and worked examples for first paper. | Prove accounting/timing on hand-calculated cases; adapt spec to engine. | Rules and numbers independently reviewable; unsupported cases fail clearly. |
-| 2: one complete case | Source-check primary candidate; explain ambiguities. | Build independent reference; compare trades/holdings and produce report. | One reproducible evidence bundle with no unexplained divergence. |
-| 3: challenge | Add extraction mistakes and ambiguous/blocked examples. | Add future-data, universe, accounting and cost bugs; independent holdout tests. | Known critical bugs block verification; false passes measured. |
-| 4: twenty-case V1 | Freeze corpus, source annotations and hidden reference cases. | Run reproducible benchmark, baseline comparisons, scorecard and registry. | Every case accounted for; all feasible cases cross-checked; review works. |
-| After V1 | Discovery, new source formats and controlled research proposals. | Portfolio/risk/export, Alpaca paper deployment, reconciliation and feedback. | Separate deployment acceptance before any paper orders. |
-
-At phase 4, success means correctly verifying, rejecting or identifying blockers.
-It does not require twenty profitable strategies. A modest known-good benchmark
-is better starting scope than claiming immediate support for all papers.
-
-## Shazil's first tasks
-
-1. **Run short engine feasibility study.** Start with LEAN. Load tiny local data,
-   execute fixed rule, export complete ledger, rerun identically. Check license,
-   installation, data costs and supported capabilities before committing.
-2. **Choose bounded second implementation.** Evaluate Backtrader or independently
-   written minimal daily reference. Document independent parts and shared inputs.
-   Existing custom engine needs accounting correction before serving this role.
-3. **Own correctness tests.** Check price-driven weight drift, shares/cash, fees,
-   splits/dividends, missing assets, warmup, timestamps and order/fill timing.
-   Prefer engine/adaptor fixes over rebuilding entire simulator.
-4. **Own validation.** Freeze replication parameters; reserve untouched tests;
-   account for all variants; check costs, benchmarks/exposures and uncertainty.
-   Predeclare comparison tolerances and critical blockers.
-5. **Own run/report contract.** Save logs, data hashes, model/prompt versions,
-   retries, engine versions, assumptions and failures. Separate verification from
-   economic promise and later deployment approval.
-6. **Own reuse decision.** Keep current engine/tests as reference. Retire duplicate
-   execution paths only after replacement passes relevant acceptance fixtures.
-
-## Vlad's first tasks
-
-1. **Read one complete paper well.** Preserve equations, tables, appendix and
-   page references; explicitly mark unreadable or missing sections.
-2. **Separate evidence from assumptions.** No invented parameters or proxy
-   universe labeled as original replication.
-3. **Study X2Strategy before redesigning parser.** Reuse compatible patterns or
-   components after checking license and tests; keep Marginalia contract stable.
-   Dependency adoption is separate from this documentation update.
-4. **Produce candidate logic and fidelity examples.** Match frozen spec and
-   Shazil's interface; request new capability rather than force nearest template.
-5. **Build extraction evaluation.** Check missing rules, wrong formulas,
-   citations, ambiguity handling, abstention, time and cost. Hold back evaluation
-   cases/reference answers from agent tuning.
-6. **Respond to source questions.** Repair source/implementation mistakes, not
-   rules merely because backtest is unattractive.
-
-## First work sessions
-
-**Session 1 together:** pick daily long-only stocks/ETFs as initial capability;
-review three candidate papers and attainable datasets; agree scope and budgets.
-Papers requiring unavailable datasets stay logged as blocked.
-
-**Vlad next:** manually annotate first spec and expected decisions. Start from
-`marginalia/agents/` and `marginalia/ingest/`.
-
-**Shazil next:** run LEAN feasibility fixture and define canonical output ledger.
-Start from `marginalia/engine/`, `marginalia/data/` and `tests/` as reference.
-
-**Next joint checkpoint:** compare one paper's independent implementations.
-Resolve semantic discrepancies before performance ranking. Choose twenty-case
-corpus only after this path works; freeze evaluation split before tuning on it.
-
-## Benchmark and research memory rules
-
-- Same source/data access, model settings, tool budget and retry limits for
-  Marginalia, X2Strategy and plain coding-agent comparisons where supported.
-  Report capability differences and exact versions.
-- Track every selected case and attempt: no removal of awkward papers from
-  denominator. Include data-blocked and intentionally corrupted cases.
-- Score dimensions separately. Critical temporal/data/fidelity failures prevent
-  verified status; high returns cannot compensate.
-- Preserve hidden reference implementations. Public paper knowledge may exist in
-  model training; do not describe ordinary date split as complete leakage control.
-- Add each confirmed failure as regression test or retrieval note, with evidence,
-  affected versions and status. Unconfirmed explanations remain hypotheses.
-- Later mutations/combinations retain parents and count as new trials. Fresh
-  testing and human review precede any changed deployment.
-- Larger public benchmark is follow-on milestone, subject to data/source rights.
-  First goal is repeatable internal evaluation with honest measured failure rates.
-
-## Branches and merge workflow
-
-- `main`: reviewed baseline; only Shazil (`@Shazil10`) merges.
-- `Shazil` and `Vlad`: personal working branches. Focused task branches can
-  isolate work when personal checkout contains unrelated changes.
-- PRs into main require passing `core-tests` and resolved review threads.
-  Main disallows direct updates, force-push and deletion under current rules.
-- Shazil has explicit user bypass for merge restriction, through PRs only.
-  In GitHub CLI he may need `gh pr merge --admin` after checks pass; separate
-  quality rules have no bypass. He reviews Vlad's changes and merges both streams.
-- Rules live in GitHub settings; JSON under `.github/rulesets/` records policy.
-  Editing JSON alone does not update GitHub enforcement.
-- Branch creation does not invite collaborator or force which branch they use.
-  Vlad needs access under his actual GitHub username.
-
-On clean working checkout:
+- `main` is the reviewed baseline. Everyone works on their own branch and opens a pull request into `main`.
+- PRs must pass the `core-tests` CI check and have review threads resolved before merge.
+- Keep changes to the shared spec format small and announced, since all three depend on it.
+- Sync your branch with main regularly:
 
 ```bash
 git fetch origin
-git switch Shazil
+git switch <your-branch>
 git merge origin/main
 ```
 
-Vlad substitutes `git switch Vlad`, or `git switch --track origin/Vlad` on first
-checkout. Resolve/commit own unrelated work before syncing; never blindly stage
-everything. Push own branch and open PR. Keep shared contract changes small.
-
 ## Explicitly deferred
 
-V1 does not build portfolio optimization, brokerage orders, paper-account
-monitoring or live operations. Those stay Shazil's later responsibilities.
-Also defer real capital, broad asset coverage, daily discovery at scale,
-polished UI and automatic strategy mutation. Add them after verification gate,
-using proven infrastructure wherever appropriate.
+Real money, portfolio/brokerage operations at scale, broad asset coverage,
+daily large-scale paper discovery, polished production UI, and automatic strategy
+mutation all come **after** the verification milestone, reusing proven parts.
