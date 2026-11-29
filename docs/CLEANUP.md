@@ -1,33 +1,36 @@
 # Repository cleanup
 
-Current implementation is `marginalia/`; original research modules remain useful
-as references. Cleanup does not mean experimental code has been integrated or
-that old backtest metrics have been validated.
+The project is `marginalia/`. Earlier prototypes and a separate research
+snapshot were removed so the repository contains only the active product.
 
-Removed from active repository:
+## Removed (Nov 2026)
 
-- Root `quantmentals.pdf`: byte-identical to retained
-  `agents/strategy_extraction/quantmentals.pdf`.
-- Generated `agents/strategy_extraction/outputs/` reports, scripts and returns.
-- Generated `data/raw/` and `data/processed/` sentiment examples.
-- `sentiment_pipeline.py` and `tavily_social_pipeline.py`: redundant wildcard
-  wrappers. Direct package imports and three CLI wrappers remain supported.
+- **`agents/`** — pre-`marginalia` paper-to-code prototype and the sentiment
+  agent (`agents/sentiment/`). Superseded by `marginalia/agents/` and the
+  deterministic engine. Sentiment is not part of the product.
+- **`utils/llm_client.py`** — old OpenRouter client, replaced by
+  `marginalia/llm.py` (Nebius Token Factory).
+- **`experiments/quantbros/`** — separate experimental blueprint/critic/codegen
+  research snapshot; not imported by `marginalia/` or the tests.
+- **`frontend/`, `web/`** — early UI prototypes, not the product.
+- **Root sentiment scripts** — `build_sentiment_input.py`,
+  `run_finbert_sentiment.py`, `run_social_ingest.py`.
+- **`spec.md`** — the original "QuantAgent" build proposal; the product and plan
+  now live in `README.md` and `docs/`.
+- **`docs/sentiment-agent.md`** — documented the removed sentiment agent.
+- macOS `" 2"` duplicate files and `.DS_Store` artifacts.
+- The stale `elbionredenica/agentic-quant` git remote.
 
-Tracked removals can be recovered from parent commit. Generated outputs and
-duplicate PDF also have external local recovery copy. Git history is unchanged;
-cleanup reduces active-tree clutter, not historical clone size.
+## Moved
 
-`Shazil-quantbros/` was a separate nested repository with unique uncommitted work.
-Entire original, including its Git history, local changes, credentials and run
-artifacts, was moved to external local recovery folder, not uploaded. Source,
-tests, prompts, fixtures, schemas, scripts, docs and notebooks were preserved as
-ordinary files under `experiments/quantbros/`. Its database, paper copies,
-generated artifacts and private environment files are not part of published
-snapshot. Main CI does not imply this independent experiment passes its tests.
+- Source research PDFs: `agents/strategy_extraction/*.pdf` → **`data/papers/`**.
+  These are used by the paper pipeline and the live tests.
 
-Machine-specific `.claude/` configuration stays local and ignored. Core source,
-tests, examples and portable Context Engine instructions are versioned.
+## Dependencies
 
-Kept original extraction/report-generation scripts, unique UIs and sentiment
-modules because they still provide distinct behavior. Deleting these requires
-finishing their migration, rather than assuming they are unused.
+- `requirements.txt` is now the single, Marginalia-only dependency list;
+  `requirements.lock` is the pinned resolution. The old `requirements-core.*`
+  pair and the legacy (sentiment/alpaca/torch/quantstats) requirements are gone.
+
+Everything removed remains recoverable from git history. Nothing in the active
+tree depends on the deleted paths.

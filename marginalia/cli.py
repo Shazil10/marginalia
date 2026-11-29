@@ -8,7 +8,7 @@ Run a deterministic backtest from a spec JSON file (no LLM, no budget needed):
 
 Run the full pipeline on a paper PDF (requires Nebius budget):
 
-    python -m marginalia.cli paper --pdf papers/2018_dowaward-giordano.pdf
+    python -m marginalia.cli paper --pdf data/papers/2018_dowaward-giordano.pdf
 
 Check Nebius connectivity / budget:
 

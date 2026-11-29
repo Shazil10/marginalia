@@ -146,7 +146,7 @@ review three candidate papers and attainable datasets; agree scope and budgets.
 Papers requiring unavailable datasets stay logged as blocked.
 
 **Vlad next:** manually annotate first spec and expected decisions. Start from
-`marginalia/agents/`, `marginalia/ingest/` and preserved extraction experiments.
+`marginalia/agents/` and `marginalia/ingest/`.
 
 **Shazil next:** run LEAN feasibility fixture and define canonical output ledger.
 Start from `marginalia/engine/`, `marginalia/data/` and `tests/` as reference.
