@@ -1,28 +1,31 @@
-langgraph
-langchain
-langchain-community
-tavily-python
-faiss-cpu
-sentence-transformers
-yfinance
-pandas
-numpy
-alpaca-trade-api
-PyPDF2
-pdfplumber
-pymupdf
-pdf2image
-pytesseract
-quantstats
-openai
-pydantic>=2
-fastapi
-uvicorn[standard]
-httpx
-streamlit
-python-dotenv
-requests
-transformers
-torch
-sentencepiece
-pytest
+# Marginalia — engine, agents, API, and offline test suite.
+# Pinned, resolved versions live in requirements.lock (uv pip compile).
+
+# Core numerics / data
+numpy>=1.26,<3
+pandas>=2.2,<3
+yfinance>=0.2.40,<2
+
+# Validation
+pydantic>=2.6,<3
+python-dotenv>=1,<2
+
+# LLM client (Nebius Token Factory, OpenAI-compatible)
+openai>=1,<3
+
+# Agent orchestration
+langgraph>=1,<2
+
+# API service
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+httpx>=0.27,<1
+
+# PDF ingestion (PyPDF2 required; the rest are optional fallbacks used if present)
+PyPDF2>=3,<4
+pdfplumber>=0.11,<1
+pymupdf>=1.24,<2
+pytesseract>=0.3,<1
+
+# Tests
+pytest>=8,<10

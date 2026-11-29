@@ -120,7 +120,7 @@ Python 3.12 recommended.
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements-core.lock
+python -m pip install -r requirements.lock
 python -m pytest tests
 ```
 
@@ -141,27 +141,27 @@ access; set `NEBIUS_FAST_MODEL` / `NEBIUS_POWER_MODEL` to models your account ca
 use):
 
 ```bash
-python -m marginalia.cli paper --pdf agents/strategy_extraction/quantmentals.pdf --no-optimize
+python -m marginalia.cli paper --pdf data/papers/quantmentals.pdf --no-optimize
 ```
 
-OCR fallback also needs Tesseract installed. Optional sentiment agents use
-`requirements.txt`, `OPENROUTER_API_KEY`, and `TAVILY_API_KEY`. Keep all keys in
-the git-ignored `.env`. Nothing here places brokerage orders.
+OCR fallback also needs Tesseract installed. Keep all keys in the git-ignored
+`.env`. Nothing here places brokerage orders.
 
 ## Repository map
 
 | Path | What is in it |
 | --- | --- |
-| `marginalia/` | Current engine, data, extraction agents, router, graph, API, sizing |
-| `tests/`, `examples/` | Offline tests and an example strategy spec |
-| `agents/strategy_extraction/` | Original paper-to-code prototype and source PDFs |
-| `experiments/quantbros/` | Research snapshot: critic, verifier, generated-code trials |
-| `agents/sentiment/` | Optional news/social collection and FinBERT scoring |
-| `frontend/`, `web/` | Early UI prototypes (not the product) |
-| `docs/` | Plans, ownership, and supporting notes |
-| `spec.md` | Historical first build proposal; the docs above take precedence |
+| `marginalia/` | The project: engine, data, extraction/router/intake agents, graph, API, sizing |
+| `marginalia/engine/` | Deterministic backtester, indicators, strategy templates + registry, metrics |
+| `marginalia/agents/` | LLM agents: paper router, spec extraction, intake |
+| `marginalia/graph/` | LangGraph pipeline wiring the agents + engine |
+| `marginalia/api/` | FastAPI service |
+| `tests/` | Offline test suite (mocked LLM, synthetic/cached data) |
+| `examples/` | Example strategy spec for the CLI |
+| `data/papers/` | Source research PDFs used by the paper pipeline and live tests |
+| `docs/` | Product plan, workstreams, and ownership |
 
-See the [cleanup record](docs/CLEANUP.md) for what was moved or removed.
+See the [cleanup record](docs/CLEANUP.md) for the history of what was removed.
 
 ## Team workflow
 
