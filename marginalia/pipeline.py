@@ -16,7 +16,7 @@ from typing import Callable, Optional
 from marginalia.agents.extraction import extract_spec
 from marginalia.engine.backtest import BacktestResult, run_backtest
 from marginalia.engine.spec import StrategySpec
-from marginalia.ingest.pdf import extract_text_from_pdf
+from marginalia.ingest.pdf import extract_pdf_structured, DEFAULT_MAX_CHARS
 
 
 @dataclass
@@ -71,16 +71,16 @@ def analyze_paper(
     cost_bps: float = 1.0,
     optimize: bool = True,
     chat_fn: Optional[Callable] = None,
-    max_chars: int = 8000,
+    max_chars: int = DEFAULT_MAX_CHARS,
 ) -> PipelineOutput:
     """Run the pipeline from a PDF file path."""
     if not os.path.isfile(pdf_path):
         raise FileNotFoundError(pdf_path)
-    text = extract_text_from_pdf(pdf_path, max_chars=max_chars)
-    if not text:
+    result = extract_pdf_structured(pdf_path, max_chars=max_chars)
+    if not result:
         raise ValueError(f"Could not extract any text from {pdf_path}")
     return analyze_text(
-        text, start=start, end=end, prices=prices,
+        result.text, start=start, end=end, prices=prices,
         cost_bps=cost_bps, optimize=optimize, chat_fn=chat_fn,
     )
 

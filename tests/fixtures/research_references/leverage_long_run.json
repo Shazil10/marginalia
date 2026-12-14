@@ -1,0 +1,293 @@
+{
+  "_format": "paper_reference_v1",
+  "_paper": "data/papers/leverage_long_run.pdf",
+  "_title": "Leverage for the Long Run — Gayed and Bilello (2016)",
+  "source": {
+    "sha256": "cc98d1403438958fcc1fb1786c4c9091466fe090552d55c4243a369ab00677c9",
+    "pdf_pages": 18
+  },
+  "status": "blocked",
+  "template": null,
+  "engine_ready": false,
+  "facts": {
+    "universe": {
+      "value": [
+        "S&P 500 Index"
+      ],
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 11,
+          "printed_page": 10,
+          "quote": "When the S&P 500 Index closes above its Moving Average, rotate into the S&P 500 and use leverage to magnify returns.",
+          "locator": "LRS rules"
+        }
+      ]
+    },
+    "cash_asset": {
+      "value": "Treasury bills",
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 11,
+          "printed_page": 10,
+          "quote": "When the S&P 500 Index closes below its Moving Average, rotate into Treasury bills to manage risk.",
+          "locator": "LRS rules"
+        }
+      ]
+    },
+    "cash_maturity": {
+      "value": {
+        "value": 3,
+        "unit": "months"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 6,
+          "printed_page": 5,
+          "quote": "rotating into 3-month Treasury bills",
+          "locator": "Unleveraged timing example; Treasury bill data source in endnote 16"
+        }
+      ]
+    },
+    "moving_average": {
+      "value": {
+        "method": "simple moving average",
+        "window": 200,
+        "unit": "days",
+        "tested_windows": [
+          10,
+          20,
+          50,
+          100,
+          200
+        ],
+        "input": "daily closing prices of total return series"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 6,
+          "printed_page": 5,
+          "quote": "A Simple n-day Moving Average is the unweighted mean of the prior n days.",
+          "locator": "Endnote 15"
+        },
+        {
+          "pdf_page": 14,
+          "printed_page": 13,
+          "quote": "we will narrow our focus here to the 200-day Moving Average",
+          "locator": "LRS section"
+        },
+        {
+          "pdf_page": 12,
+          "printed_page": 11,
+          "quote": "10-day, 20-day, 50-day, 100-day and 200-day Moving Averages.",
+          "locator": "Endnote 21"
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": 5,
+          "quote": "We use daily closing prices of the total return series to calculate the Moving Average for the S&P 500.",
+          "locator": "Endnote 15"
+        }
+      ]
+    },
+    "entry": {
+      "value": "S&P 500 close above moving average -> leveraged S&P 500 exposure",
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 11,
+          "printed_page": 10,
+          "quote": "When the S&P 500 Index closes above its Moving Average",
+          "locator": "LRS rules"
+        }
+      ]
+    },
+    "exit": {
+      "value": "S&P 500 close below moving average -> Treasury bills",
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 11,
+          "printed_page": 10,
+          "quote": "When the S&P 500 Index closes below its Moving Average",
+          "locator": "LRS rules"
+        }
+      ]
+    },
+    "leverage": {
+      "value": {
+        "multipliers": [
+          1.25,
+          2,
+          3
+        ],
+        "reset_frequency": "daily",
+        "single_selected_multiplier": null
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 4,
+          "printed_page": 3,
+          "quote": "daily re-leveraging of the multiplier (ex: tracking 1.25x, 2x, or 3x the S&P 500 daily total return)",
+          "locator": "Daily leverage definition"
+        }
+      ]
+    },
+    "costs": {
+      "value": {
+        "leverage_fee_per_year": 0.01,
+        "fee_application_formula": null,
+        "transaction_cost_per_trade": null,
+        "slippage": null
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 14,
+          "printed_page": 13,
+          "quote": "a leverage fee of 1% per year",
+          "locator": "LRS implementation section"
+        }
+      ]
+    },
+    "data": {
+      "value": {
+        "equity_series": "S&P 500 Total Return Index (Gross Dividends)",
+        "equity_provider": "Bloomberg",
+        "treasury_bill_provider": "Kenneth French data library",
+        "includes_dividends_and_interest": true
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 4,
+          "printed_page": 3,
+          "quote": "S&P 500 Total Return Index (Gross Dividends) data from Bloomberg.",
+          "locator": "Endnote 9"
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": 5,
+          "quote": "All data and analysis presented is total return, inclusive of dividends and interest payments.",
+          "locator": "Endnote 16"
+        }
+      ]
+    },
+    "rebalance": {
+      "value": {
+        "frequency": "daily signal observation and daily leverage reset",
+        "execution_price": null,
+        "signal_to_fill_lag": null,
+        "equality_rule": null
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 4,
+          "printed_page": 3,
+          "quote": "we focus on daily re-leveraging of the multiplier",
+          "locator": "Leverage convention; exact fills unspecified"
+        }
+      ]
+    },
+    "backtest": {
+      "value": {
+        "start_month": "1928-10",
+        "end_month": "2015-10"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 14,
+          "printed_page": 13,
+          "quote": "Leveraged Rotation Strategies (Oct 1928 – Oct 2015)",
+          "locator": "Table 8"
+        }
+      ]
+    },
+    "benchmarks": {
+      "value": [
+        "Unleveraged S&P 500 buy and hold",
+        "Constant daily leveraged S&P 500 buy and hold at 1.25x, 2x, 3x"
+      ],
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 14,
+          "printed_page": 13,
+          "quote": "Unleveraged Buy and Hold versus Leveraged Rotation Strategies",
+          "locator": "Table 8; includes constant-leverage columns"
+        }
+      ]
+    }
+  },
+  "issues": [
+    {
+      "id": "execution_timing",
+      "kind": "missing",
+      "description": "Close-based signal is stated; precise order timing, next-session lag and execution price are not specified. No same-close fills may be assumed.",
+      "citations": [
+        {
+          "pdf_page": 11,
+          "printed_page": 10,
+          "quote": "When the S&P 500 Index closes above its Moving Average",
+          "locator": "LRS rules"
+        }
+      ]
+    },
+    {
+      "id": "equality_initialization",
+      "kind": "missing",
+      "description": "Close equal to moving average, initialization and warm-up conventions not fully stated.",
+      "citations": [
+        {
+          "pdf_page": 11,
+          "printed_page": 10,
+          "quote": "When the S&P 500 Index closes above its Moving Average",
+          "locator": "LRS rules"
+        },
+        {
+          "pdf_page": 11,
+          "printed_page": 10,
+          "quote": "When the S&P 500 Index closes below its Moving Average",
+          "locator": "LRS rules"
+        }
+      ]
+    },
+    {
+      "id": "cost_accounting",
+      "kind": "missing",
+      "description": "One percent annual leverage fee stated; exact daily fee accrual, borrowing/financing and transaction-cost/slippage amounts not specified.",
+      "citations": [
+        {
+          "pdf_page": 14,
+          "printed_page": 13,
+          "quote": "a leverage fee of 1% per year",
+          "locator": "LRS implementation section"
+        }
+      ]
+    },
+    {
+      "id": "implementation_instruments",
+      "kind": "missing",
+      "description": "Historical simulation uses index and bill series; executable ETF tickers or specific present-day instrument choice are not fixed. Do not substitute SPY/BIL as paper facts.",
+      "citations": [
+        {
+          "pdf_page": 11,
+          "printed_page": 10,
+          "quote": "When the S&P 500 Index closes above its Moving Average, rotate into the S&P 500 and use leverage to magnify returns.",
+          "locator": "LRS rules"
+        }
+      ]
+    }
+  ],
+  "review": {
+    "date": "2026-12-13",
+    "method": "Read supplied PDF and visually inspected pages 6 and 14, including endnotes 15/16 and Table 8. Reference frozen before live extraction output.",
+    "scope": "Focused rules checklist; no independent replication or exhaustiveness claim."
+  }
+}

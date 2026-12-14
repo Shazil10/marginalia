@@ -1,0 +1,15 @@
+{
+  "test_paper": "data/papers/leverage_long_run.pdf",
+  "scope": "First evaluation of this paper with new research extraction path; legacy fixtures exist but are not read or supplied to model. Not globally unseen training data.",
+  "code_sha256": {
+    "marginalia/agents/research.py": "7cb1f76d2ac6db8449d1b5222f7974c2cdc1e8821fb505aa2fe62433ac02df79",
+    "marginalia/agents/research_checks.py": "97be14625ff1eb854ac7da750ee968f8a0960e5dcaa5e67fbbcc5a8648a4cf62",
+    "marginalia/ingest/document.py": "cc407659c85b5ea7edb525a05f4fad878fd9151f3fa7a5935f4a34ec0373e6db",
+    "marginalia/llm.py": "0a21e7d719bd83f2c1292485b3cf096c0ff0fdcc87a8945240c98d8b75e968e1"
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "policy": "Freeze extraction/check code before reading evaluation paper. Do not tune against its result.",
+  "reference_path": "tests/fixtures/research_references/leverage_long_run.json",
+  "reference_sha256": "149ed848e393b1226b39634a8083712d2708fc1958053d3307a3c031228f6d8e"
+}

@@ -1,0 +1,459 @@
+{
+  "_format": "paper_extraction_v1",
+  "source": {
+    "path": "data/papers/2018_dowaward-giordano.pdf",
+    "sha256": "ae1410d9d65ac87b96e21db851fed74e4cf268d77370f2f64faeda5217756b0f",
+    "pdf_pages": 24,
+    "text_chars": 25203,
+    "backend": "PyPDF2",
+    "empty_pages": [],
+    "truncated": false
+  },
+  "run": {
+    "created_at": "2026-12-13T22:50:05.322596+00:00",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "research-v2-source-review",
+    "prompt_sha256": "d65045de5a0a56e9226df491465572d000d0ae5b8d1e01f92907cfc4c8466d82",
+    "review_prompt_sha256": "21204e2699d5dd1f35643d889f24eaace112793b10a6f9bc7e70e4da2a10fdf4",
+    "model_calls": 2,
+    "temperature": 0.0,
+    "max_output_tokens": 16000
+  },
+  "status": "blocked",
+  "engine_ready": false,
+  "template": null,
+  "strategy_name": "Ranked Asset Allocation Model (RAAM)",
+  "facts": {
+    "universe": {
+      "value": [
+        "VV",
+        "IJH",
+        "IJR",
+        "EFA",
+        "EEM",
+        "RWR",
+        "DBC",
+        "VAW",
+        "AGG",
+        "TIP",
+        "IGOV",
+        "SHY"
+      ],
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 9,
+          "quote": "1 Vanguard Large-Cap ETF VV 8.33%\n2 iShares Core S&P Mid-Cap ETF IJH 8.33%\n3 iShares Core S&P Small-Cap ETF IJR 8.33%\n2 INTERNATIONAL EQUITIES\n4 ISH MSCI EAFE ETF EFA 8.33%\n5 iShares MSCI Emerging Markets ETF EEM 8.33%\n3 REAL ESTATE\n6 SPDR Dow Jones REIT ETF RWR 8.33%\n4 NATURAL RESOURCES - COMMODITIES\n7 PowerShares DB Commodity Tracking ETF DBC 8.33%\n8 Vanguard Materials ETF VAW 8.33%\n5 US BONDS - INFLATION PROTECTED\n9 iShares Core US Aggregate Bond ETF AGG 8.33%\n10 iShares TIPS Bond ETF TIP 8.33%\n6 INTERNATIONAL BONDS\n11 iShares International Treasury Bond ETF IGOV 8.33%\n7 CASH\n12 iShares 1-3 Year Treasury Bond ETF SHY 8.33%"
+        }
+      ]
+    },
+    "cash_asset": {
+      "value": "iShares 1-3 Year Treasury Bond ETF - SHY",
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 12,
+          "quote": "Each asset, with the exception of Cash (iShares 1-3 Year Treasury Bond ETF - $SHY), is ranked from 1 to 11 depending on the monthly values of Absolute Momentum, Volatility Model and Average Relative Correlations."
+        }
+      ]
+    },
+    "ranked_assets": {
+      "value": [
+        "VV",
+        "IJH",
+        "IJR",
+        "EFA",
+        "EEM",
+        "RWR",
+        "DBC",
+        "VAW",
+        "AGG",
+        "TIP",
+        "IGOV"
+      ],
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 12,
+          "quote": "Each asset, with the exception of Cash (iShares 1-3 Year Treasury Bond ETF - $SHY), is ranked from 1 to 11 depending on the monthly values of Absolute Momentum, Volatility Model and Average Relative Correlations."
+        }
+      ]
+    },
+    "momentum": {
+      "value": {
+        "operation": "Rate of Change (ROC)",
+        "window": 4,
+        "unit": "months",
+        "input": "daily returns"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 12,
+          "quote": "(M) Absolute Momentum: 4 months momentum (ROC – Rate of Change) on daily returns."
+        }
+      ]
+    },
+    "volatility": {
+      "value": {
+        "operation": "edited version of GARCH Model optimized using RiskMetrics database through daily variance estimations",
+        "input": "OHLC Daily data",
+        "smoothing_days": 10,
+        "lambda": 0.94,
+        "recurrence": "daily",
+        "smoothing_method": "smoothed variant"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 10,
+          "quote": "The Volatility Model optimizes the GARCH model using the RiskMetrics database of J. P. Morgan, through daily variance estimations (λ=0.94)."
+        },
+        {
+          "pdf_page": 10,
+          "quote": "The Volatility Model uses OHLC Daily data for calculation."
+        },
+        {
+          "pdf_page": 12,
+          "quote": "(V) Volatility Model: volatility measure calculated with a generalised auto-regressive model. A 10-day smoothed variant will be used. The algorithm is calculated on daily OHLC data."
+        }
+      ]
+    },
+    "correlation": {
+      "value": {
+        "operation": "average correlation across the ETFs",
+        "window": 4,
+        "unit": "months",
+        "input": "daily returns"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 12,
+          "quote": "(C) Average Relative Correlations: 4 months average correllation across the ETFs on daily returns."
+        }
+      ]
+    },
+    "atr_bands": {
+      "value": {
+        "upper_band": "42 periods ATR + Highest Close of 63 periods",
+        "lower_band": "42 periods ATR + Highest Low of 105 periods",
+        "timeframe": "daily"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 7,
+          "quote": "Upper Band = 42 periods ATR + Highest Close of 63periods. Lower Band = 42 periods ATR + Highest Low of 105 periods."
+        }
+      ]
+    },
+    "atr_state": {
+      "value": {
+        "long_condition": "given day's high is higher than the Upper Band",
+        "neutral_short_condition": "given day's low is lower than the Lower Band",
+        "long_value": 2,
+        "neutral_short_value": -2,
+        "execution_timing": "session following the one in which the signal occurred"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 11,
+          "quote": "The model varies in the session following the one in which the signal occurred: if a given day’s high is higher than the Upper Band, the following day the model will go Long (=2); on the opposite, if a given day’s low is lower than the Lower Band, the following day the model will go Neutral/Short (=-2)."
+        }
+      ]
+    },
+    "atr_role": {
+      "value": "contribution factor to the Ranking Model through its coexistence with Absolute Momentum (M), Volatility Model (V) and Average Correlation Momentum (C)",
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 11,
+          "quote": "This different approach is due to the fact that the ATR Trend/Breakout System doesn’t determine the entrance or exit of assets in the portfolio, but represents a contribution factor to the Ranking Model through its coexistence with Absolute Momentum (M), Volatility Model (V) and Average Correlation Momentum (C)."
+        }
+      ]
+    },
+    "ranking": {
+      "value": {
+        "Rank(M)": "ranked from 1 to 11 in ascending order based on monthly Absolute Momentum values",
+        "Rank(V)": "ranked from 1 to 11 in descending order based on monthly Volatility Model values",
+        "Rank(C)": "ranked from 1 to 11 in descending order based on monthly Average Relative Correlations values"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 12,
+          "quote": "Each asset, with the exception of Cash (iShares 1-3 Year Treasury Bond ETF - $SHY), is ranked from 1 to 11 depending on the monthly values of Absolute Momentum, Volatility Model and Average Relative Correlations. ETFs are ranked from 1 to 11 according to the monthly Absolute Momentum values in ascending order."
+        },
+        {
+          "pdf_page": 13,
+          "quote": "ETFs are ranked from 1 to 11 based on the monthly Volatility Model values in descending order."
+        },
+        {
+          "pdf_page": 14,
+          "quote": "ETFs are ranked from 1 to 11 on the basis of the monthly Average Relative Correlations values in descending order."
+        }
+      ]
+    },
+    "composite_score": {
+      "value": {
+        "expression": "TOTAL RANK = (wM*Rank(M)+wV*Rank(V)+wC*Rank(C)-T)+M/x",
+        "wM": null,
+        "wV": null,
+        "wC": null,
+        "x": null
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 16,
+          "quote": "TOTAL RANK = (wM*Rank(M)+wV*Rank(V)+wC*Rank(C)-T)+M/x"
+        }
+      ]
+    },
+    "selection": {
+      "value": {
+        "count": 5,
+        "direction_as_printed": "lowest Total Rank",
+        "additional_filter": "if it has a positive Absolute Momentum, then it will be included in the final asset allocation, otherwise its weighting will be replaced with Cash."
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 16,
+          "quote": "Only the 5 ETFs with the lowest Total Rank will be taken in consideration for the upcoming allocation. For each of the ETFs, if it has a positive Absolute Momentum, then it will be included in the final asset allocation, otherwise its weighting will be replaced with Cash."
+        }
+      ]
+    },
+    "rebalance": {
+      "value": {
+        "frequency": "monthly",
+        "observation": "last value of the month / last session of the current month",
+        "allocation_period": "following month",
+        "execution_price": "end-of-day"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 12,
+          "quote": "Although the algorithms application is daily, classification is done on a monthly basis, taking the last value of the month."
+        },
+        {
+          "pdf_page": 17,
+          "quote": "The Ranking Model in the last session of the current month determines the allocation of the following month."
+        },
+        {
+          "pdf_page": 17,
+          "quote": "The database is end-of-day and it is downloaded from Yahoo! Finance."
+        }
+      ]
+    },
+    "general_weights": {
+      "value": null,
+      "status": "unknown",
+      "citations": []
+    },
+    "data": {
+      "value": {
+        "source": "Yahoo! Finance",
+        "database": "end-of-day",
+        "adjustments": "interpolations have been made with consistent historical series in order to achieve temporal homogeneity"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 17,
+          "quote": "The database is end-of-day and it is downloaded from Yahoo! Finance. Where necessary, interpolations have been made with consistent historical series in order to achieve temporal homogeneity."
+        }
+      ]
+    },
+    "backtest": {
+      "value": {
+        "period": "July 2004 through November 2017",
+        "transaction_costs": "No transaction costs are included, all results are gross of any transaction fees, management fees, or any other fees"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 17,
+          "quote": "Simulation results are from July 2004 through November 2017. No transaction costs are included, all results are gross of any transaction fees, management fees, or any other fees that might be associated with executing the models in real-time."
+        }
+      ]
+    },
+    "benchmarks": {
+      "value": [
+        "Salient Risk Parity Index, managed by a Risk Parity portfolio with 10% Volatility Targeting",
+        "Core 7Twelve Portfolio",
+        "SPDR S&P 500 ETF"
+      ],
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 17,
+          "quote": "To assess the effectiveness of the proposed strategy, the performance of the Ranked Asset Allocation Model was compared to the Salient Risk Parity Index, managed by a Risk Parity portfolio with 10% Volatility Targeting, Core 7Twelve Portfolio and SPDR S&P 500 ETF."
+        }
+      ]
+    }
+  },
+  "issues": [
+    {
+      "id": "missing_weights_and_scaling_parameters",
+      "kind": "missing",
+      "description": "The weights wM, wV, wC and the scaling parameter x in the TOTAL RANK formula are not defined or given numerical values in the text.",
+      "fields": [
+        "composite_score"
+      ],
+      "citations": [
+        {
+          "pdf_page": 16,
+          "quote": "TOTAL RANK = (wM*Rank(M)+wV*Rank(V)+wC*Rank(C)-T)+M/x"
+        }
+      ]
+    },
+    {
+      "id": "missing_general_weights",
+      "kind": "missing",
+      "description": "The general portfolio allocation weights assigned to each of the selected 5 ETFs once they pass the absolute momentum filter are not stated in the text.",
+      "fields": [
+        "general_weights",
+        "selection"
+      ],
+      "citations": []
+    }
+  ],
+  "citation_checks": [
+    {
+      "path": "facts.universe.citations.0",
+      "pdf_page": 9,
+      "quote_found": true
+    },
+    {
+      "path": "facts.cash_asset.citations.0",
+      "pdf_page": 12,
+      "quote_found": true
+    },
+    {
+      "path": "facts.ranked_assets.citations.0",
+      "pdf_page": 12,
+      "quote_found": true
+    },
+    {
+      "path": "facts.momentum.citations.0",
+      "pdf_page": 12,
+      "quote_found": true
+    },
+    {
+      "path": "facts.volatility.citations.0",
+      "pdf_page": 10,
+      "quote_found": false
+    },
+    {
+      "path": "facts.volatility.citations.1",
+      "pdf_page": 10,
+      "quote_found": true
+    },
+    {
+      "path": "facts.volatility.citations.2",
+      "pdf_page": 12,
+      "quote_found": true
+    },
+    {
+      "path": "facts.correlation.citations.0",
+      "pdf_page": 12,
+      "quote_found": true
+    },
+    {
+      "path": "facts.atr_bands.citations.0",
+      "pdf_page": 7,
+      "quote_found": true
+    },
+    {
+      "path": "facts.atr_state.citations.0",
+      "pdf_page": 11,
+      "quote_found": true
+    },
+    {
+      "path": "facts.atr_role.citations.0",
+      "pdf_page": 11,
+      "quote_found": true
+    },
+    {
+      "path": "facts.ranking.citations.0",
+      "pdf_page": 12,
+      "quote_found": true
+    },
+    {
+      "path": "facts.ranking.citations.1",
+      "pdf_page": 13,
+      "quote_found": true
+    },
+    {
+      "path": "facts.ranking.citations.2",
+      "pdf_page": 14,
+      "quote_found": true
+    },
+    {
+      "path": "facts.composite_score.citations.0",
+      "pdf_page": 16,
+      "quote_found": true
+    },
+    {
+      "path": "facts.selection.citations.0",
+      "pdf_page": 16,
+      "quote_found": true
+    },
+    {
+      "path": "facts.rebalance.citations.0",
+      "pdf_page": 12,
+      "quote_found": true
+    },
+    {
+      "path": "facts.rebalance.citations.1",
+      "pdf_page": 17,
+      "quote_found": true
+    },
+    {
+      "path": "facts.rebalance.citations.2",
+      "pdf_page": 17,
+      "quote_found": true
+    },
+    {
+      "path": "facts.data.citations.0",
+      "pdf_page": 17,
+      "quote_found": true
+    },
+    {
+      "path": "facts.backtest.citations.0",
+      "pdf_page": 17,
+      "quote_found": true
+    },
+    {
+      "path": "facts.benchmarks.citations.0",
+      "pdf_page": 17,
+      "quote_found": false
+    },
+    {
+      "path": "issues.0.citations.0",
+      "pdf_page": 16,
+      "quote_found": true
+    }
+  ],
+  "review": {
+    "invalid_citations": 2,
+    "unresolved_fact_keys": [
+      "composite_score",
+      "general_weights"
+    ],
+    "semantic_support_verified": false,
+    "visual_review_required": true,
+    "limitations": [
+      "Text-layer extraction only; image-only formulas/tables may be missing.",
+      "Quote presence does not prove that quote supports extracted value.",
+      "No template mapping, execution approval or engine conversion performed."
+    ]
+  },
+  "raw_response": "{\n  \"strategy_name\": \"Ranked Asset Allocation Model (RAAM)\",\n  \"facts\": {\n    \"universe\": {\n      \"value\": [\n        \"VV\",\n        \"IJH\",\n        \"IJR\",\n        \"EFA\",\n        \"EEM\",\n        \"RWR\",\n        \"DBC\",\n        \"VAW\",\n        \"AGG\",\n        \"TIP\",\n        \"IGOV\",\n        \"SHY\"\n      ],\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 9,\n          \"quote\": \"1 Vanguard Large-Cap ETF VV 8.33%\\n2 iShares Core S&P Mid-Cap ETF IJH 8.33%\\n3 iShares Core S&P Small-Cap ETF IJR 8.33%\\n2 INTERNATIONAL EQUITIES\\n4 ISH MSCI EAFE ETF EFA 8.33%\\n5 iShares MSCI Emerging Markets ETF EEM 8.33%\\n3 REAL ESTATE\\n6 SPDR Dow Jones REIT ETF RWR 8.33%\\n4 NATURAL RESOURCES - COMMODITIES\\n7 PowerShares DB Commodity Tracking ETF DBC 8.33%\\n8 Vanguard Materials ETF VAW 8.33%\\n5 US BONDS - INFLATION PROTECTED\\n9 iShares Core US Aggregate Bond ETF AGG 8.33%\\n10 iShares TIPS Bond ETF TIP 8.33%\\n6 INTERNATIONAL BONDS\\n11 iShares International Treasury Bond ETF IGOV 8.33%\\n7 CASH\\n12 iShares 1-3 Year Treasury Bond ETF SHY 8.33%\"\n        }\n      ]\n    },\n    \"cash_asset\": {\n      \"value\": \"iShares 1-3 Year Treasury Bond ETF - SHY\",\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 12,\n          \"quote\": \"Each asset, with the exception of Cash (iShares 1-3 Year Treasury Bond ETF - $SHY), is ranked from 1 to 11 depending on the monthly values of Absolute Momentum, Volatility Model and Average Relative Correlations.\"\n        }\n      ]\n    },\n    \"ranked_assets\": {\n      \"value\": [\n        \"VV\",\n        \"IJH\",\n        \"IJR\",\n        \"EFA\",\n        \"EEM\",\n        \"RWR\",\n        \"DBC\",\n        \"VAW\",\n        \"AGG\",\n        \"TIP\",\n        \"IGOV\"\n      ],\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 12,\n          \"quote\": \"Each asset, with the exception of Cash (iShares 1-3 Year Treasury Bond ETF - $SHY), is ranked from 1 to 11 depending on the monthly values of Absolute Momentum, Volatility Model and Average Relative Correlations.\"\n        }\n      ]\n    },\n    \"momentum\": {\n      \"value\": {\n        \"operation\": \"Rate of Change (ROC)\",\n        \"window\": 4,\n        \"unit\": \"months\",\n        \"input\": \"daily returns\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 12,\n          \"quote\": \"(M) Absolute Momentum: 4 months momentum (ROC – Rate of Change) on daily returns.\"\n        }\n      ]\n    },\n    \"volatility\": {\n      \"value\": {\n        \"operation\": \"edited version of GARCH Model optimized using RiskMetrics database through daily variance estimations\",\n        \"input\": \"OHLC Daily data\",\n        \"smoothing_days\": 10,\n        \"lambda\": 0.94,\n        \"recurrence\": \"daily\",\n        \"smoothing_method\": \"smoothed variant\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 10,\n          \"quote\": \"The Volatility Model optimizes the GARCH model using the RiskMetrics database of J. P. Morgan, through daily variance estimations (λ=0.94).\"\n        },\n        {\n          \"pdf_page\": 10,\n          \"quote\": \"The Volatility Model uses OHLC Daily data for calculation.\"\n        },\n        {\n          \"pdf_page\": 12,\n          \"quote\": \"(V) Volatility Model: volatility measure calculated with a generalised auto-regressive model. A 10-day smoothed variant will be used. The algorithm is calculated on daily OHLC data.\"\n        }\n      ]\n    },\n    \"correlation\": {\n      \"value\": {\n        \"operation\": \"average correlation across the ETFs\",\n        \"window\": 4,\n        \"unit\": \"months\",\n        \"input\": \"daily returns\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 12,\n          \"quote\": \"(C) Average Relative Correlations: 4 months average correllation across the ETFs on daily returns.\"\n        }\n      ]\n    },\n    \"atr_bands\": {\n      \"value\": {\n        \"upper_band\": \"42 periods ATR + Highest Close of 63 periods\",\n        \"lower_band\": \"42 periods ATR + Highest Low of 105 periods\",\n        \"timeframe\": \"daily\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 7,\n          \"quote\": \"Upper Band = 42 periods ATR + Highest Close of 63periods. Lower Band = 42 periods ATR + Highest Low of 105 periods.\"\n        }\n      ]\n    },\n    \"atr_state\": {\n      \"value\": {\n        \"long_condition\": \"given day's high is higher than the Upper Band\",\n        \"neutral_short_condition\": \"given day's low is lower than the Lower Band\",\n        \"long_value\": 2,\n        \"neutral_short_value\": -2,\n        \"execution_timing\": \"session following the one in which the signal occurred\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 11,\n          \"quote\": \"The model varies in the session following the one in which the signal occurred: if a given day’s high is higher than the Upper Band, the following day the model will go Long (=2); on the opposite, if a given day’s low is lower than the Lower Band, the following day the model will go Neutral/Short (=-2).\"\n        }\n      ]\n    },\n    \"atr_role\": {\n      \"value\": \"contribution factor to the Ranking Model through its coexistence with Absolute Momentum (M), Volatility Model (V) and Average Correlation Momentum (C)\",\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 11,\n          \"quote\": \"This different approach is due to the fact that the ATR Trend/Breakout System doesn’t determine the entrance or exit of assets in the portfolio, but represents a contribution factor to the Ranking Model through its coexistence with Absolute Momentum (M), Volatility Model (V) and Average Correlation Momentum (C).\"\n        }\n      ]\n    },\n    \"ranking\": {\n      \"value\": {\n        \"Rank(M)\": \"ranked from 1 to 11 in ascending order based on monthly Absolute Momentum values\",\n        \"Rank(V)\": \"ranked from 1 to 11 in descending order based on monthly Volatility Model values\",\n        \"Rank(C)\": \"ranked from 1 to 11 in descending order based on monthly Average Relative Correlations values\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 12,\n          \"quote\": \"Each asset, with the exception of Cash (iShares 1-3 Year Treasury Bond ETF - $SHY), is ranked from 1 to 11 depending on the monthly values of Absolute Momentum, Volatility Model and Average Relative Correlations. ETFs are ranked from 1 to 11 according to the monthly Absolute Momentum values in ascending order.\"\n        },\n        {\n          \"pdf_page\": 13,\n          \"quote\": \"ETFs are ranked from 1 to 11 based on the monthly Volatility Model values in descending order.\"\n        },\n        {\n          \"pdf_page\": 14,\n          \"quote\": \"ETFs are ranked from 1 to 11 on the basis of the monthly Average Relative Correlations values in descending order.\"\n        }\n      ]\n    },\n    \"composite_score\": {\n      \"value\": {\n        \"expression\": \"TOTAL RANK = (wM*Rank(M)+wV*Rank(V)+wC*Rank(C)-T)+M/x\",\n        \"wM\": null,\n        \"wV\": null,\n        \"wC\": null,\n        \"x\": null\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 16,\n          \"quote\": \"TOTAL RANK = (wM*Rank(M)+wV*Rank(V)+wC*Rank(C)-T)+M/x\"\n        }\n      ]\n    },\n    \"selection\": {\n      \"value\": {\n        \"count\": 5,\n        \"direction_as_printed\": \"lowest Total Rank\",\n        \"additional_filter\": \"if it has a positive Absolute Momentum, then it will be included in the final asset allocation, otherwise its weighting will be replaced with Cash.\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 16,\n          \"quote\": \"Only the 5 ETFs with the lowest Total Rank will be taken in consideration for the upcoming allocation. For each of the ETFs, if it has a positive Absolute Momentum, then it will be included in the final asset allocation, otherwise its weighting will be replaced with Cash.\"\n        }\n      ]\n    },\n    \"rebalance\": {\n      \"value\": {\n        \"frequency\": \"monthly\",\n        \"observation\": \"last value of the month / last session of the current month\",\n        \"allocation_period\": \"following month\",\n        \"execution_price\": \"end-of-day\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 12,\n          \"quote\": \"Although the algorithms application is daily, classification is done on a monthly basis, taking the last value of the month.\"\n        },\n        {\n          \"pdf_page\": 17,\n          \"quote\": \"The Ranking Model in the last session of the current month determines the allocation of the following month.\"\n        },\n        {\n          \"pdf_page\": 17,\n          \"quote\": \"The database is end-of-day and it is downloaded from Yahoo! Finance.\"\n        }\n      ]\n    },\n    \"general_weights\": {\n      \"value\": null,\n      \"status\": \"unknown\",\n      \"citations\": []\n    },\n    \"data\": {\n      \"value\": {\n        \"source\": \"Yahoo! Finance\",\n        \"database\": \"end-of-day\",\n        \"adjustments\": \"interpolations have been made with consistent historical series in order to achieve temporal homogeneity\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 17,\n          \"quote\": \"The database is end-of-day and it is downloaded from Yahoo! Finance. Where necessary, interpolations have been made with consistent historical series in order to achieve temporal homogeneity.\"\n        }\n      ]\n    },\n    \"backtest\": {\n      \"value\": {\n        \"period\": \"July 2004 through November 2017\",\n        \"transaction_costs\": \"No transaction costs are included, all results are gross of any transaction fees, management fees, or any other fees\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 17,\n          \"quote\": \"Simulation results are from July 2004 through November 2017. No transaction costs are included, all results are gross of any transaction fees, management fees, or any other fees that might be associated with executing the models in real-time.\"\n        }\n      ]\n    },\n    \"benchmarks\": {\n      \"value\": [\n        \"Salient Risk Parity Index, managed by a Risk Parity portfolio with 10% Volatility Targeting\",\n        \"Core 7Twelve Portfolio\",\n        \"SPDR S&P 500 ETF\"\n      ],\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 17,\n          \"quote\": \"To assess the effectiveness of the proposed strategy, the performance of the Ranked Asset Allocation Model was compared to the Salient Risk Parity Index, managed by a Risk Parity portfolio with 10% Volatility Targeting, Core 7Twelve Portfolio and SPDR S&P 500 ETF.\"\n        }\n      ]\n    }\n  },\n  \"issues\": [\n    {\n      \"id\": \"missing_weights_and_scaling_parameters\",\n      \"kind\": \"missing\",\n      \"description\": \"The weights wM, wV, wC and the scaling parameter x in the TOTAL RANK formula are not defined or given numerical values in the text.\",\n      \"fields\": [\n        \"composite_score\"\n      ],\n      \"citations\": [\n        {\n          \"pdf_page\": 16,\n          \"quote\": \"TOTAL RANK = (wM*Rank(M)+wV*Rank(V)+wC*Rank(C)-T)+M/x\"\n        }\n      ]\n    },\n    {\n      \"id\": \"missing_general_weights\",\n      \"kind\": \"missing\",\n      \"description\": \"The general portfolio allocation weights assigned to each of the selected 5 ETFs once they pass the absolute momentum filter are not stated in the text.\",\n      \"fields\": [\n        \"general_weights\",\n        \"selection\"\n      ],\n      \"citations\": []\n    }\n  ]\n}",
+  "draft_response": "{\n  \"strategy_name\": \"Ranked Asset Allocation Model (RAAM)\",\n  \"facts\": {\n    \"universe\": {\n      \"value\": [\n        \"VV\",\n        \"IJH\",\n        \"IJR\",\n        \"EFA\",\n        \"EEM\",\n        \"RWR\",\n        \"DBC\",\n        \"VAW\",\n        \"AGG\",\n        \"TIP\",\n        \"IGOV\",\n        \"SHY\"\n      ],\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 9,\n          \"quote\": \"1 Vanguard Large-Cap ETF VV 8.33%\\n2 iShares Core S&P Mid-Cap ETF IJH 8.33%\\n3 iShares Core S&P Small-Cap ETF IJR 8.33%\\n2 INTERNATIONAL EQUITIES\\n4 ISH MSCI EAFE ETF EFA 8.33%\\n5 iShares MSCI Emerging Markets ETF EEM 8.33%\\n3 REAL ESTATE\\n6 SPDR Dow Jones REIT ETF RWR 8.33%\\n4 NATURAL RESOURCES - COMMODITIES\\n7 PowerShares DB Commodity Tracking ETF DBC 8.33%\\n8 Vanguard Materials ETF VAW 8.33%\\n5 US BONDS - INFLATION PROTECTED\\n9 iShares Core US Aggregate Bond ETF AGG 8.33%\\n10 iShares TIPS Bond ETF TIP 8.33%\\n6 INTERNATIONAL BONDS\\n11 iShares International Treasury Bond ETF IGOV 8.33%\\n7 CASH\\n12 iShares 1-3 Year Treasury Bond ETF SHY 8.33%\"\n        }\n      ]\n    },\n    \"cash_asset\": {\n      \"value\": \"iShares 1-3 Year Treasury Bond ETF - SHY\",\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 12,\n          \"quote\": \"Each asset, with the exception of Cash (iShares 1-3 Year Treasury Bond ETF - $SHY), is ranked from 1 to 11 depending on the monthly values of Absolute Momentum, Volatility Model and Average Relative Correlations.\"\n        }\n      ]\n    },\n    \"ranked_assets\": {\n      \"value\": [\n        \"VV\",\n        \"IJH\",\n        \"IJR\",\n        \"EFA\",\n        \"EEM\",\n        \"RWR\",\n        \"DBC\",\n        \"VAW\",\n        \"AGG\",\n        \"TIP\",\n        \"IGOV\"\n      ],\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 12,\n          \"quote\": \"Each asset, with the exception of Cash (iShares 1-3 Year Treasury Bond ETF - $SHY), is ranked from 1 to 11 depending on the monthly values of Absolute Momentum, Volatility Model and Average Relative Correlations.\"\n        }\n      ]\n    },\n    \"momentum\": {\n      \"value\": {\n        \"operation\": \"Rate of Change (ROC)\",\n        \"window\": 4,\n        \"unit\": \"months\",\n        \"input\": \"daily returns\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 12,\n          \"quote\": \"(M) Absolute Momentum: 4 months momentum (ROC \\u2013 Rate of Change) on daily returns.\"\n        }\n      ]\n    },\n    \"volatility\": {\n      \"value\": {\n        \"operation\": \"edited version of GARCH Model optimized using RiskMetrics database through daily variance estimations\",\n        \"input\": \"OHLC Daily data\",\n        \"smoothing_days\": 10,\n        \"lambda\": 0.94,\n        \"recurrence\": \"daily\",\n        \"smoothing_method\": \"smoothed variant\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 10,\n          \"quote\": \"The Volatility Model optimizes the GARCH model using the RiskMetrics database of J. P. Morgan, through daily variance estimations (\\u03bb=0.94).\"\n        },\n        {\n          \"pdf_page\": 10,\n          \"quote\": \"The Volatility Model uses OHLC Daily data for calculation.\"\n        },\n        {\n          \"pdf_page\": 12,\n          \"quote\": \"(V) Volatility Model: volatility measure calculated with a generalised auto-regressive model. A 10-day smoothed variant will be used. The algorithm is calculated on daily OHLC data.\"\n        }\n      ]\n    },\n    \"correlation\": {\n      \"value\": {\n        \"operation\": \"average correlation across the ETFs\",\n        \"window\": 4,\n        \"unit\": \"months\",\n        \"input\": \"daily returns\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 12,\n          \"quote\": \"(C) Average Relative Correlations: 4 months average correllation across the ETFs on daily returns.\"\n        }\n      ]\n    },\n    \"atr_bands\": {\n      \"value\": {\n        \"upper_band\": \"42 periods ATR + Highest Close of 63 periods\",\n        \"lower_band\": \"42 periods ATR + Highest Low of 105 periods\",\n        \"timeframe\": \"daily\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 7,\n          \"quote\": \"Upper Band = 42 periods ATR + Highest Close of 63periods. Lower Band = 42 periods ATR + Highest Low of 105 periods.\"\n        }\n      ]\n    },\n    \"atr_state\": {\n      \"value\": {\n        \"long_condition\": \"given day's high is higher than the Upper Band\",\n        \"neutral_short_condition\": \"given day's low is lower than the Lower Band\",\n        \"long_value\": 2,\n        \"neutral_short_value\": -2,\n        \"execution_timing\": \"session following the one in which the signal occurred\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 11,\n          \"quote\": \"The model varies in the session following the one in which the signal occurred: if a given day\\u2019s high is higher than the Upper Band, the following day the model will go Long (=2); onansk opposite, if a given day\\u2019s low is lower than the Lower Band, the following day the model will go Neutral/Short (=-2).\"\n        }\n      ]\n    },\n    \"atr_role\": {\n      \"value\": \"contribution factor to the Ranking Model through its coexistence with Absolute Momentum (M), Volatility Model (V) and Average Correlation Momentum (C)\",\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 11,\n          \"quote\": \"This different approach is due to the fact that the ATR Trend/Breakout System doesn\\u2019t determine the entrance or exit of assets in the portfolio, but represents a contribution factor to the Ranking Model through its coexistence with Absolute Momentum (M), Volatility Model (V) and Average Correlation Momentum (C).\"\n        }\n      ]\n    },\n    \"ranking\": {\n      \"value\": {\n        \"Rank(M)\": \"ranked from 1 to 11 in ascending order based on monthly Absolute Momentum values\",\n        \"Rank(V)\": \"ranked from 1 to 11 in descending order based on monthly Volatility Model values\",\n        \"Rank(C)\": \"ranked from 1 to 11 in descending order based on monthly Average Relative Correlations values\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 12,\n          \"quote\": \"Each asset, with the exception of Cash (iShares 1-3 Year Treasury Bond ETF - $SHY), is ranked from 1 to 11 depending on the monthly values of Absolute Momentum, Volatility Model and Average Relative Correlations. ETFs are ranked from 1 to 11 according to the monthly Absolute Momentum values in ascending order.\"\n        },\n        {\n          \"pdf_page\": 13,\n          \"quote\": \"ETFs are ranked from 1 to 11 based on the monthly Volatility Model values in descending order.\"\n        },\n        {\n          \"pdf_page\": 14,\n          \"quote\": \"ETFs are ranked from 1 to 11 on the basis of the monthly Average Relative Correlations values in descending order.\"\n        }\n      ]\n    },\n    \"composite_score\": {\n      \"value\": {\n        \"expression\": \"TOTAL RANK = (wM*Rank(M)+wV*Rank(V)+wC*Rank(C)-T)+M/x\",\n        \"wM\": null,\n        \"wV\": null,\n        \"wC\": null,\n        \"x\": null\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 16,\n          \"quote\": \"TOTAL RANK = (wM*Rank(M)+wV*Rank(V)+wC*Rank(C)-T)+M/x\"\n        }\n      ]\n    },\n    \"selection\": {\n      \"value\": {\n        \"count\": 5,\n        \"direction_as_printed\": \"lowest Total Rank\",\n        \"additional_filter\": \"if it has a positive Absolute Momentum, then it will be included in the final asset allocation, otherwise its weighting will be replaced with Cash.\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 16,\n          \"quote\": \"Only the 5 ETFs with the lowest Total Rank will be taken in consideration for the upcoming allocation. For each of the ETFs, if it has a positive Absolute Momentum, then it will be included in the final asset allocation, otherwise its weighting will be replaced with Cash.\"\n        }\n      ]\n    },\n    \"rebalance\": {\n      \"value\": {\n        \"frequency\": \"monthly\",\n        \"observation\": \"last value of the month / last session of the current month\",\n        \"allocation_period\": \"following month\",\n        \"execution_price\": \"end-of-day\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 12,\n          \"quote\": \"Although the algorithms application is daily, classification is done on a monthly basis, taking the last value of the month.\"\n        },\n        {\n          \"pdf_page\": 17,\n          \"quote\": \"The Ranking Model in the last session of the current month determines the allocation of the following month.\"\n        },\n        {\n          \"pdf_page\": 17,\n          \"quote\": \"The database is end-of-day and it is downloaded from Yahoo! Finance.\"\n        }\n      ]\n    },\n    \"data\": {\n      \"value\": {\n        \"source\": \"Yahoo! Finance\",\n        \"database\": \"end-of-day\",\n        \"adjustments\": \"interpolations have been made with consistent historical series in order to achieve temporal homogeneity\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 17,\n          \"quote\": \"The database is end-of-day and it is downloaded from Yahoo! Finance. Where necessary, interpolations have been made with consistent historical series in order to achieve temporal homogeneity.\"\n        }\n      ]\n    },\n    \"backtest\": {\n      \"value\": {\n        \"period\": \"July 2004 through November 2017\",\n        \"transaction_costs\": \"No transaction costs are included, all results are gross of any transaction fees, management fees, or any other fees\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 17,\n          \"quote\": \"Simulation results are from July 2004 through November 2017. No transaction costs are included, all results are gross of any transaction fees, management fees, or any other fees that might be associated with executing the models in real-time.\"\n        }\n      ]\n    },\n    \"benchmarks\": {\n      \"value\": [\n        \"Salient Risk Parity Index, managed by a Risk Parity portfolio with 10% Volatility Targeting\",\n        \"Core 7Twelve Portfolio\",\n        \"SPDR S&P 500 ETF\"\n      ],\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 17,\n          \"quote\": \"To assess the effectiveness of the proposed strategy, the performance of the Ranked Asset Allocation Model was compared to the Salient Risk Parity Index, managed by a Risk Parity portfolio with 10% Volatility Targeting, Core 7Twelve Portfolio and SPDR S&P 500 ETF.\"\n        }\n      ]\n    }\n  },\n  \"issues\": [\n    {\n      \"id\": \"missing_weights_and_scaling_parameters\",\n      \"kind\": \"missing\",\n      \"description\": \"The weights wM, wV, wC and the scaling parameter x in the TOTAL RANK formula are not defined or given numerical values in the text.\",\n      \"fields\": [\n        \"composite_score\"\n      ],\n      \"citations\": [\n        {\n          \"pdf_page\": 16,\n          \"quote\": \"TOTAL RANK = (wM*Rank(M)+wV*Rank(V)+wC*Rank(C)-T)+M/x\"\n        }\n      ]\n    }\n  ]\n}"
+}

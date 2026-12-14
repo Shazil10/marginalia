@@ -1,0 +1,563 @@
+{
+  "_format": "paper_reference_v1",
+  "_paper": "data/papers/2018_dowaward-giordano.pdf",
+  "_title": "Ranked Asset Allocation Model — Gioele Giordano (2018 Dow Award)",
+  "source": {
+    "sha256": "ae1410d9d65ac87b96e21db851fed74e4cf268d77370f2f64faeda5217756b0f",
+    "pdf_pages": 24,
+    "printed_page_offset": 1,
+    "url": null,
+    "version": "2018 CMT Association PDF supplied in repository"
+  },
+  "review": {
+    "date": "2026-12-13",
+    "method": "Source text review with visual checks of strategy sections, equations, tables and figures; no author clarification",
+    "scope": "Extraction reference, not independently replicated trading strategy",
+    "corrections": [
+      "Visual typography check: lambda is 0.94; superscript 3 cites endnote 3. Flattened text shows 0.943."
+    ]
+  },
+  "status": "blocked",
+  "template": null,
+  "expected_route": "unsupported",
+  "engine_ready": false,
+  "strategy_name": "Ranked Asset Allocation Model",
+  "universe": [
+    "VV",
+    "IJH",
+    "IJR",
+    "EFA",
+    "EEM",
+    "RWR",
+    "DBC",
+    "VAW",
+    "AGG",
+    "TIP",
+    "IGOV",
+    "SHY"
+  ],
+  "safe_asset": "SHY",
+  "rebalance": "monthly",
+  "facts": {
+    "universe": {
+      "value": [
+        "VV",
+        "IJH",
+        "IJR",
+        "EFA",
+        "EEM",
+        "RWR",
+        "DBC",
+        "VAW",
+        "AGG",
+        "TIP",
+        "IGOV",
+        "SHY"
+      ],
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 9,
+          "printed_page": 8,
+          "locator": "Table 1; ticker column",
+          "quote": "TABLE 1. 7Twelve Portoflio: list of selected ETFs"
+        }
+      ]
+    },
+    "cash_asset": {
+      "value": "SHY",
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 12,
+          "printed_page": 11,
+          "locator": "Section V",
+          "quote": "with the exception of Cash (iShares 1-3 Year Treasury Bond ETF - $SHY)"
+        }
+      ]
+    },
+    "ranked_assets": {
+      "value": [
+        "VV",
+        "IJH",
+        "IJR",
+        "EFA",
+        "EEM",
+        "RWR",
+        "DBC",
+        "VAW",
+        "AGG",
+        "TIP",
+        "IGOV"
+      ],
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 12,
+          "printed_page": 11,
+          "locator": "Section V; combined with Table 1",
+          "quote": "Each asset, with the exception of Cash"
+        }
+      ]
+    },
+    "momentum": {
+      "value": {
+        "symbol": "M",
+        "operation": "rate_of_change",
+        "window": 4,
+        "unit": "months",
+        "input": "daily returns"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 12,
+          "printed_page": 11,
+          "locator": "Section V",
+          "quote": "4 months momentum (ROC – Rate of Change) on daily returns."
+        }
+      ]
+    },
+    "volatility": {
+      "value": {
+        "symbol": "V",
+        "operation": "proprietary_modified_GARCH",
+        "input": "daily OHLC",
+        "lambda": 0.94,
+        "smoothing_days": 10,
+        "recurrence": null,
+        "smoothing_method": null
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 10,
+          "printed_page": 9,
+          "locator": "Section III; superscript 3 after 0.94 is endnote marker, not decimal digit",
+          "quote": "daily variance estimations (λ=0.943)."
+        },
+        {
+          "pdf_page": 12,
+          "printed_page": 11,
+          "locator": "Section V",
+          "quote": "A 10-day smoothed variant will be used."
+        }
+      ]
+    },
+    "correlation": {
+      "value": {
+        "symbol": "C",
+        "operation": "average_relative_correlations",
+        "window": 4,
+        "unit": "months",
+        "input": "daily returns",
+        "exact_formula": null
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 12,
+          "printed_page": 11,
+          "locator": "Section V",
+          "quote": "4 months average correllation across the ETFs on daily returns."
+        }
+      ]
+    },
+    "atr_bands": {
+      "value": {
+        "atr_periods": 42,
+        "upper": "ATR(42) + highest_close(63)",
+        "lower_as_printed": "ATR(42) + highest_low(105)",
+        "lower_confirmed": false
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 7,
+          "printed_page": 6,
+          "locator": "Section I",
+          "quote": "Upper Band = 42 periods ATR + Highest Close of 63 periods. Lower Band = 42 periods ATR + Highest Low of 105 periods."
+        }
+      ]
+    },
+    "atr_state": {
+      "value": {
+        "symbol": "T",
+        "high_above_upper": 2,
+        "low_below_lower": -2,
+        "effective": "following session",
+        "initial_state": null,
+        "simultaneous_crossing_priority": null,
+        "band_observation_lag": null
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 11,
+          "printed_page": 10,
+          "locator": "Section IV",
+          "quote": "the following day the model will go Long (=2)"
+        },
+        {
+          "pdf_page": 11,
+          "printed_page": 10,
+          "locator": "Section IV",
+          "quote": "the following day the model will go Neutral/Short (=-2)."
+        }
+      ]
+    },
+    "atr_role": {
+      "value": "Contribution to total rank; not a standalone entry/exit or short-position instruction.",
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 11,
+          "printed_page": 10,
+          "locator": "Section IV",
+          "quote": "doesn’t determine the entrance or exit of assets in the portfolio"
+        }
+      ]
+    },
+    "ranking": {
+      "value": {
+        "range": [
+          1,
+          11
+        ],
+        "M_order_as_printed": "ascending",
+        "V_order_as_printed": "descending",
+        "C_order_as_printed": "descending",
+        "resolved_numeric_orientation": null
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 12,
+          "printed_page": 11,
+          "locator": "Section V",
+          "quote": "according to the monthly Absolute Momentum values in ascending order."
+        },
+        {
+          "pdf_page": 13,
+          "printed_page": 12,
+          "locator": "Section V; volatility ranking",
+          "quote": "values in descending order."
+        },
+        {
+          "pdf_page": 14,
+          "printed_page": 13,
+          "locator": "Section V; correlation ranking",
+          "quote": "values in descending order."
+        }
+      ]
+    },
+    "composite_score": {
+      "value": {
+        "expression": "(wM*Rank(M)+wV*Rank(V)+wC*Rank(C)-T)+M/x",
+        "wM": null,
+        "wV": null,
+        "wC": null,
+        "x": null
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 16,
+          "printed_page": 15,
+          "locator": "Section V; displayed formula",
+          "quote": "TOTAL RANK = (wM*Rank(M)+wV*Rank(V)+wC*Rank(C)-T)+M/x"
+        }
+      ]
+    },
+    "selection": {
+      "value": {
+        "count": 5,
+        "direction_as_printed": "lowest_total_rank"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 16,
+          "printed_page": 15,
+          "locator": "Section V",
+          "quote": "Only the 5 ETFs with the lowest Total Rank"
+        }
+      ]
+    },
+    "eligibility": {
+      "value": {
+        "include_if": "M > 0",
+        "otherwise": "replace selected allocation with SHY",
+        "replacement_not_refill": true
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 16,
+          "printed_page": 15,
+          "locator": "Section V",
+          "quote": "if it has a positive Absolute Momentum, then it will be included in the final asset allocation, otherwise its weighting will be replaced with Cash."
+        }
+      ]
+    },
+    "all_cash": {
+      "value": "100% cash when all five selected ETFs have negative momentum",
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 16,
+          "printed_page": 15,
+          "locator": "Section V",
+          "quote": "Cash will assume a 100% weighting."
+        }
+      ]
+    },
+    "rebalance": {
+      "value": {
+        "frequency": "monthly",
+        "observation": "last session of current month",
+        "allocation_period": "following month",
+        "execution_price": null
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 17,
+          "printed_page": 16,
+          "locator": "Section VI",
+          "quote": "The Ranking Model in the last session of the current month determines the allocation of the following month."
+        }
+      ]
+    },
+    "snapshot_weights": {
+      "value": {
+        "date": "2017-11-28",
+        "weights": {
+          "VV": 0.2,
+          "IJH": 0.2,
+          "EFA": 0.2,
+          "DBC": 0.2,
+          "VAW": 0.2
+        }
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 18,
+          "printed_page": 17,
+          "locator": "Table 2; allocation column",
+          "quote": "TABLE 2. RAAM: Asset Allocation updated to 11/28/2017"
+        }
+      ]
+    },
+    "general_weights": {
+      "value": {
+        "candidate_rule": "five equal 20% slots; failed slots accumulate in SHY",
+        "confirmed_general_rule": false
+      },
+      "status": "inferred",
+      "citations": [
+        {
+          "pdf_page": 18,
+          "printed_page": 17,
+          "locator": "Table 2; one snapshot only",
+          "quote": "TABLE 2. RAAM: Asset Allocation updated to 11/28/2017"
+        }
+      ]
+    },
+    "data": {
+      "value": {
+        "provider": "Yahoo! Finance",
+        "frequency": "end_of_day",
+        "historical_interpolation": true,
+        "replacement_series": null,
+        "adjustment_policy": null
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 17,
+          "printed_page": 16,
+          "locator": "Section VI",
+          "quote": "interpolations have been made with consistent historical series"
+        }
+      ]
+    },
+    "backtest": {
+      "value": {
+        "start_month": "2004-07",
+        "end_month": "2017-11",
+        "currency": "USD",
+        "transaction_costs_included": false,
+        "management_fees_included": false
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 17,
+          "printed_page": 16,
+          "locator": "Section VI",
+          "quote": "Simulation results are from July 2004 through November 2017. No transaction costs are included"
+        }
+      ]
+    },
+    "benchmarks": {
+      "value": [
+        "Salient Risk Parity Index (10% volatility target)",
+        "Core 7Twelve Portfolio",
+        "SPDR S&P 500 ETF"
+      ],
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 17,
+          "printed_page": 16,
+          "locator": "Section VI; comparison paragraph",
+          "quote": "Core 7Twelve Portfolio and SPDR S&P 500 ETF."
+        }
+      ]
+    }
+  },
+  "issues": [
+    {
+      "id": "rank_direction",
+      "kind": "contradiction",
+      "blocks_replication": true,
+      "description": "Text gives higher numeric ranks to stronger momentum/lower volatility/lower correlation, but formula adds rank terms and selects lowest totals. Figures 12/14/16 appear to use different numeric ordering. Do not silently reverse ranks or selection. Weight signs are also unspecified.",
+      "citations": [
+        {
+          "pdf_page": 12,
+          "printed_page": 11,
+          "locator": "Section V",
+          "quote": "greater the momentum of an asset is, greater are the profitability and the rank."
+        },
+        {
+          "pdf_page": 16,
+          "printed_page": 15,
+          "locator": "Section V",
+          "quote": "Only the 5 ETFs with the lowest Total Rank"
+        }
+      ]
+    },
+    {
+      "id": "lower_band",
+      "kind": "contradiction",
+      "blocks_replication": true,
+      "description": "Methodology says highest low over 105 periods; later prose describes lower band using session highs. Preserve both; implementation requires clarification.",
+      "citations": [
+        {
+          "pdf_page": 7,
+          "printed_page": 6,
+          "locator": "Section I",
+          "quote": "Highest Low of 105 periods."
+        },
+        {
+          "pdf_page": 11,
+          "printed_page": 10,
+          "locator": "Section IV",
+          "quote": "Lower Band, consisting of market sessions highs"
+        }
+      ]
+    },
+    {
+      "id": "score_coefficients",
+      "kind": "missing",
+      "blocks_replication": true,
+      "description": "No numeric values found for wM, wV, wC or x in supplied PDF; signs, scale of M and tie behavior not fully specified. Definitions are not values.",
+      "citations": [
+        {
+          "pdf_page": 16,
+          "printed_page": 15,
+          "locator": "Section V",
+          "quote": "wM = % weight assigned to Rank(M) for Total Rank evaluation"
+        }
+      ]
+    },
+    {
+      "id": "volatility_recurrence",
+      "kind": "missing",
+      "blocks_replication": true,
+      "description": "Modified GARCH, lambda 0.94, daily OHLC and 10-day smoothing stated; exact recurrence, initialization, OHLC transformation and smoothing method absent. Do not substitute standard deviation or assume EWMA equivalence.",
+      "citations": [
+        {
+          "pdf_page": 10,
+          "printed_page": 9,
+          "locator": "Section III",
+          "quote": "a modified version of the Generalized AutoRegressive Conditional Heteroskedasticity Model"
+        }
+      ]
+    },
+    {
+      "id": "indicator_conventions",
+      "kind": "missing",
+      "blocks_replication": true,
+      "description": "Month-to-session conversion, return definition, correlation estimator/averaging set including self/cash, missing-data treatment, ATR smoothing and warm-up not fully specified.",
+      "citations": [
+        {
+          "pdf_page": 12,
+          "printed_page": 11,
+          "locator": "Section V",
+          "quote": "4 months momentum"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": 6,
+          "locator": "Section I",
+          "quote": "42 periods ATR"
+        }
+      ]
+    },
+    {
+      "id": "atr_timing",
+      "kind": "missing",
+      "blocks_replication": true,
+      "description": "Following-session state change stated. Band lag, simultaneous crossings, initial state and explicit persistence rule absent; current-bar bands can introduce impossible or ambiguous comparisons.",
+      "citations": [
+        {
+          "pdf_page": 11,
+          "printed_page": 10,
+          "locator": "Section IV",
+          "quote": "The model varies in the session following the one in which the signal occurred"
+        }
+      ]
+    },
+    {
+      "id": "allocation_weights",
+      "kind": "inference_requires_confirmation",
+      "blocks_replication": true,
+      "description": "Table 2 shows five 20% positions; figures show allocation history. General equal-slot weighting plausible but not fully stated as algorithm. Preserve as inference.",
+      "citations": [
+        {
+          "pdf_page": 18,
+          "printed_page": 17,
+          "locator": "Table 2",
+          "quote": "TABLE 2. RAAM: Asset Allocation updated to 11/28/2017"
+        }
+      ]
+    },
+    {
+      "id": "fills_and_data",
+      "kind": "missing",
+      "blocks_replication": true,
+      "description": "Exact fill prices, dividend/split adjustments, interpolated source series and splice rules absent. Reproducing historical performance requires those data choices.",
+      "citations": [
+        {
+          "pdf_page": 17,
+          "printed_page": 16,
+          "locator": "Section VI",
+          "quote": "interpolations have been made with consistent historical series"
+        }
+      ]
+    }
+  ],
+  "forbidden_substitutions": [
+    "sector_rotation presented as faithful implementation",
+    "126 trading days substituted for four months",
+    "top_n=3",
+    "200-day SMA substituted for ATR trend component",
+    "BIL substituted for SHY",
+    "representative ETFs substituted for Table 1",
+    "invented weights or GARCH formula"
+  ],
+  "legacy_fixture_status": "Superseded: old fixture encoded unsupported approximations. Other paper fixtures remain unaudited."
+}

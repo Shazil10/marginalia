@@ -1,0 +1,303 @@
+{
+  "_format": "paper_extraction_v1",
+  "source": {
+    "path": "data/papers/leverage_long_run.pdf",
+    "sha256": "cc98d1403438958fcc1fb1786c4c9091466fe090552d55c4243a369ab00677c9",
+    "pdf_pages": 18,
+    "text_chars": 39885,
+    "backend": "PyPDF2",
+    "empty_pages": [],
+    "truncated": false
+  },
+  "run": {
+    "created_at": "2026-12-13T22:57:20.094133+00:00",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "research-v3-claim-checks",
+    "prompt_sha256": "5e6024151a7cf01453150f6a70b2e947f7d72bc952253aab365688c9afd6b6f6",
+    "review_prompt_sha256": "0e3148b36ee631e8a220c6e64f9acfaec9dc71f08d0ee0a50e87180f50e4dd0a",
+    "model_calls": 2,
+    "temperature": 0.0,
+    "max_output_tokens": 16000
+  },
+  "status": "blocked",
+  "engine_ready": false,
+  "template": null,
+  "strategy_name": "Leverage Rotation Strategy",
+  "facts": {
+    "universe": {
+      "value": [
+        "S&P 500 Index"
+      ],
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 1,
+          "quote": "When the broad U.S. equity market is above its Moving Average, stocks tend to exhibit lower than average volatility going forward , higher average daily performance, and longer stre aks of positive returns."
+        },
+        {
+          "pdf_page": 11,
+          "quote": "When the S&P 500 Index closes above its Moving Average, rotate into the S&P 500 and use leverage to magnify returns."
+        }
+      ]
+    },
+    "cash_asset": {
+      "value": "3-month Treasury bills",
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 6,
+          "quote": "A trading rule which buys the S&P 500 Index above its 200-day Moving Average and sells the S&P 500 Index (rotating into 3-month Treasury bills) below its 200-day Moving Average illustrates this point."
+        },
+        {
+          "pdf_page": 11,
+          "quote": "When the S&P 500 Index closes below its Moving Average, rotate into Treasury bills to manage risk."
+        }
+      ]
+    },
+    "moving_average": {
+      "value": {
+        "operation": "Simple Moving Average",
+        "window": 200,
+        "unit": "trading days",
+        "input": "daily closing prices of the total return series for the S&P 500"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 6,
+          "quote": "A Simple n-day Moving Average is the unweighted mean of the prior n days. We use daily closing prices of the total return series to calculate the Moving Average for the S&P 500."
+        },
+        {
+          "pdf_page": 14,
+          "quote": "we will narrow our focus here to the 200-day Moving Average as it incurs the fewest transaction costs (average of 5 rotations per year) and is most applicable in time frame to both traders and investors."
+        }
+      ]
+    },
+    "leverage_factor": {
+      "value": [
+        1.25,
+        2.0,
+        3.0
+      ],
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 4,
+          "quote": "In this paper, we focus on daily re-leveraging of the multiplier (ex: tracking 1.25x, 2x, or 3x the S&P 500 daily total return)"
+        },
+        {
+          "pdf_page": 14,
+          "quote": "the 1.25x, 2x and 3x LRS grow to over $270 million, $39 billion and $9 trillion respectively."
+        }
+      ]
+    },
+    "selection": {
+      "value": {
+        "count": 1,
+        "direction_as_printed": "above moving average -> leveraged S&P 500; below moving average -> 3-month Treasury bills"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 11,
+          "quote": "When the S&P 500 Index closes above its Moving Average, rotate into the S&P 500 and use leverage to magnify returns. When the S&P 500 Index closes below its Moving Average, rotate into Treasury bills to manage risk."
+        }
+      ]
+    },
+    "rebalance": {
+      "value": {
+        "frequency": "daily re-leveraging / daily close evaluation",
+        "observation": "daily close",
+        "allocation_period": null,
+        "execution_price": "daily close"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 4,
+          "quote": "In this paper, we focus on daily re-leveraging of the multiplier (ex: tracking 1.25x, 2x, or 3x the S&P 500 daily total return)"
+        },
+        {
+          "pdf_page": 6,
+          "quote": "We use daily closing prices of the total return series to calculate the Moving Average for the S&P 500."
+        },
+        {
+          "pdf_page": 11,
+          "quote": "When the S&P 500 Index closes above its Moving Average..."
+        }
+      ]
+    },
+    "leverage_cost": {
+      "value": "1% per year",
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 13,
+          "quote": "From October 1928 through October 2015, a buy and hold strategy using leverage (with a 1% annual expense) significantly outperforms the unleveraged strategy."
+        },
+        {
+          "pdf_page": 14,
+          "quote": "We will also assume for the purposes of this section a leverage fee of 1% per year, which approximates the current expense ratio for the largest leveraged ETFs."
+        }
+      ]
+    },
+    "backtest": {
+      "value": {
+        "start_date": "October 1928",
+        "end_date": "October 2015"
+      },
+      "status": "stated",
+      "citations": [
+        {
+          "pdf_page": 4,
+          "quote": "Table 1: S&P 500 vs. Daily Leveraged S&P 500, Growth of $1 (October 1928 – October 2015)"
+        },
+        {
+          "pdf_page": 13,
+          "quote": "Table 8: Unleveraged Buy and Hold versus Leveraged Rotation Strategies (Oct 1928 – Oct 2015)"
+        }
+      ]
+    }
+  },
+  "issues": [
+    {
+      "id": "rebalance_exact_execution_timing_missing",
+      "kind": "missing",
+      "description": "The exact intraday or close execution timing (e.g., whether trades occur at the close on the signal day or at the open of the next day) is not explicitly detailed beyond stating daily closing prices are used.",
+      "fields": [
+        "rebalance"
+      ],
+      "citations": [
+        {
+          "pdf_page": 6,
+          "quote": "We use daily closing prices of the total return series to calculate the Moving Average for the S&P 500."
+        }
+      ]
+    }
+  ],
+  "citation_checks": [
+    {
+      "path": "facts.universe.citations.0",
+      "pdf_page": 1,
+      "quote_found": true
+    },
+    {
+      "path": "facts.universe.citations.1",
+      "pdf_page": 11,
+      "quote_found": true
+    },
+    {
+      "path": "facts.cash_asset.citations.0",
+      "pdf_page": 6,
+      "quote_found": true
+    },
+    {
+      "path": "facts.cash_asset.citations.1",
+      "pdf_page": 11,
+      "quote_found": true
+    },
+    {
+      "path": "facts.moving_average.citations.0",
+      "pdf_page": 6,
+      "quote_found": true
+    },
+    {
+      "path": "facts.moving_average.citations.1",
+      "pdf_page": 14,
+      "quote_found": true
+    },
+    {
+      "path": "facts.leverage_factor.citations.0",
+      "pdf_page": 4,
+      "quote_found": true
+    },
+    {
+      "path": "facts.leverage_factor.citations.1",
+      "pdf_page": 14,
+      "quote_found": true
+    },
+    {
+      "path": "facts.selection.citations.0",
+      "pdf_page": 11,
+      "quote_found": true
+    },
+    {
+      "path": "facts.rebalance.citations.0",
+      "pdf_page": 4,
+      "quote_found": true
+    },
+    {
+      "path": "facts.rebalance.citations.1",
+      "pdf_page": 6,
+      "quote_found": true
+    },
+    {
+      "path": "facts.rebalance.citations.2",
+      "pdf_page": 11,
+      "quote_found": false
+    },
+    {
+      "path": "facts.leverage_cost.citations.0",
+      "pdf_page": 13,
+      "quote_found": true
+    },
+    {
+      "path": "facts.leverage_cost.citations.1",
+      "pdf_page": 14,
+      "quote_found": true
+    },
+    {
+      "path": "facts.backtest.citations.0",
+      "pdf_page": 4,
+      "quote_found": true
+    },
+    {
+      "path": "facts.backtest.citations.1",
+      "pdf_page": 13,
+      "quote_found": false
+    },
+    {
+      "path": "issues.0.citations.0",
+      "pdf_page": 6,
+      "quote_found": true
+    }
+  ],
+  "validation_findings": [
+    {
+      "code": "fill_price_without_trade_evidence",
+      "field": "rebalance.execution_price",
+      "outcome": "needs_review",
+      "message": "Cited text does not explicitly connect trade execution to claimed price; data frequency is insufficient.",
+      "citations": [
+        {
+          "pdf_page": 4,
+          "quote": "In this paper, we focus on daily re-leveraging of the multiplier (ex: tracking 1.25x, 2x, or 3x the S&P 500 daily total return)"
+        },
+        {
+          "pdf_page": 6,
+          "quote": "We use daily closing prices of the total return series to calculate the Moving Average for the S&P 500."
+        },
+        {
+          "pdf_page": 11,
+          "quote": "When the S&P 500 Index closes above its Moving Average..."
+        }
+      ]
+    }
+  ],
+  "review": {
+    "invalid_citations": 2,
+    "unresolved_fact_keys": [
+      "rebalance"
+    ],
+    "semantic_support_verified": false,
+    "visual_review_required": true,
+    "limitations": [
+      "Text-layer extraction only; image-only formulas/tables may be missing.",
+      "Quote presence does not prove that quote supports extracted value.",
+      "No template mapping, execution approval or engine conversion performed."
+    ]
+  },
+  "raw_response": "{\"strategy_name\": \"Leverage Rotation Strategy\", \"facts\": {\"universe\": {\"value\": [\"S&P 500 Index\"], \"status\": \"stated\", \"citations\": [{\"pdf_page\": 1, \"quote\": \"When the broad U.S. equity market is above its Moving Average, stocks tend to exhibit lower than average volatility going forward , higher average daily performance, and longer stre aks of positive returns.\"}, {\"pdf_page\": 11, \"quote\": \"When the S&P 500 Index closes above its Moving Average, rotate into the S&P 500 and use leverage to magnify returns.\"}]}, \"cash_asset\": {\"value\": \"3-month Treasury bills\", \"status\": \"stated\", \"citations\": [{\"pdf_page\": 6, \"quote\": \"A trading rule which buys the S&P 500 Index above its 200-day Moving Average and sells the S&P 500 Index (rotating into 3-month Treasury bills) below its 200-day Moving Average illustrates this point.\"}, {\"pdf_page\": 11, \"quote\": \"When the S&P 500 Index closes below its Moving Average, rotate into Treasury bills to manage risk.\"}]}, \"moving_average\": {\"value\": {\"operation\": \"Simple Moving Average\", \"window\": 200, \"unit\": \"trading days\", \"input\": \"daily closing prices of the total return series for the S&P 500\"}, \"status\": \"stated\", \"citations\": [{\"pdf_page\": 6, \"quote\": \"A Simple n-day Moving Average is the unweighted mean of the prior n days. We use daily closing prices of the total return series to calculate the Moving Average for the S&P 500.\"}, {\"pdf_page\": 14, \"quote\": \"we will narrow our focus here to the 200-day Moving Average as it incurs the fewest transaction costs (average of 5 rotations per year) and is most applicable in time frame to both traders and investors.\"}]}, \"leverage_factor\": {\"value\": [1.25, 2.0, 3.0], \"status\": \"stated\", \"citations\": [{\"pdf_page\": 4, \"quote\": \"In this paper, we focus on daily re-leveraging of the multiplier (ex: tracking 1.25x, 2x, or 3x the S&P 500 daily total return)\"}, {\"pdf_page\": 14, \"quote\": \"the 1.25x, 2x and 3x LRS grow to over $270 million, $39 billion and $9 trillion respectively.\"}]}, \"selection\": {\"value\": {\"count\": 1, \"direction_as_printed\": \"above moving average -> leveraged S&P 500; below moving average -> 3-month Treasury bills\"}, \"status\": \"stated\", \"citations\": [{\"pdf_page\": 11, \"quote\": \"When the S&P 500 Index closes above its Moving Average, rotate into the S&P 500 and use leverage to magnify returns. When the S&P 500 Index closes below its Moving Average, rotate into Treasury bills to manage risk.\"}]}, \"rebalance\": {\"value\": {\"frequency\": \"daily re-leveraging / daily close evaluation\", \"observation\": \"daily close\", \"allocation_period\": null, \"execution_price\": \"daily close\"}, \"status\": \"stated\", \"citations\": [{\"pdf_page\": 4, \"quote\": \"In this paper, we focus on daily re-leveraging of the multiplier (ex: tracking 1.25x, 2x, or 3x the S&P 500 daily total return)\"}, {\"pdf_page\": 6, \"quote\": \"We use daily closing prices of the total return series to calculate the Moving Average for the S&P 500.\"}, {\"pdf_page\": 11, \"quote\": \"When the S&P 500 Index closes above its Moving Average...\"}]}, \"leverage_cost\": {\"value\": \"1% per year\", \"status\": \"stated\", \"citations\": [{\"pdf_page\": 13, \"quote\": \"From October 1928 through October 2015, a buy and hold strategy using leverage (with a 1% annual expense) significantly outperforms the unleveraged strategy.\"}, {\"pdf_page\": 14, \"quote\": \"We will also assume for the purposes of this section a leverage fee of 1% per year, which approximates the current expense ratio for the largest leveraged ETFs.\"}]}, \"backtest\": {\"value\": {\"start_date\": \"October 1928\", \"end_date\": \"October 2015\"}, \"status\": \"stated\", \"citations\": [{\"pdf_page\": 4, \"quote\": \"Table 1: S&P 500 vs. Daily Leveraged S&P 500, Growth of $1 (October 1928 \\u2013 October 2015)\"}, {\"pdf_page\": 13, \"quote\": \"Table 8: Unleveraged Buy and Hold versus Leveraged Rotation Strategies (Oct 1928 \\u2013 Oct 2015)\"}]}}, \"issues\": [{\"id\": \"rebalance_exact_execution_timing_missing\", \"kind\": \"missing\", \"description\": \"The exact intraday or close execution timing (e.g., whether trades occur at the close on the signal day or at the open of the next day) is not explicitly detailed beyond stating daily closing prices are used.\", \"fields\": [\"rebalance\"], \"citations\": [{\"pdf_page\": 6, \"quote\": \"We use daily closing prices of the total return series to calculate the Moving Average for the S&P 500.\"}]}]}",
+  "draft_response": "{\n  \"strategy_name\": \"Leverage Rotation Strategy\",\n  \"facts\": {\n    \"universe\": {\n      \"value\": [\n        \"S&P 500 Index\"\n      ],\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 1,\n          \"quote\": \"When the broad U.S. equity market is above its Moving Average, stocks tend to exhibit lower than average volatility going forward , higher average daily performance, and longer stre aks of positive returns.\"\n        },\n        {\n          \"pdf_page\": 11,\n          \"quote\": \"When the S&P 500 Index closes above its Moving Average, rotate into the S&P 500 and use leverage to magnify returns.\"\n        }\n      ]\n    },\n    \"cash_asset\": {\n      \"value\": \"3-month Treasury bills\",\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 6,\n          \"quote\": \"A trading rule which buys the S&P 500 Index above its 200-day Moving Average and sells the S&P 500 Index (rotating into 3-month Treasury bills) below its 200-day Moving Average illustrates this point.\"\n        },\n        {\n          \"pdf_page\": 11,\n          \"quote\": \"When the S&P 500 Index closes below its Moving Average, rotate into Treasury bills to manage risk.\"\n        }\n      ]\n    },\n    \"moving_average\": {\n      \"value\": {\n        \"operation\": \"Simple Moving Average\",\n        \"window\": 200,\n        \"unit\": \"trading days\",\n        \"input\": \"daily closing prices of the total return series for the S&P 500\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 6,\n          \"quote\": \"A Simple n-day Moving Average is the unweighted mean of the prior n days. We use daily closing prices of the total return series to calculate the Moving Average for the S&P 500.\"\n        },\n        {\n          \"pdf_page\": 14,\n          \"quote\": \"we will narrow our focus here to the 200-day Moving Average as it incurs the fewest transaction costs (average of 5 rotations per year) and is most applicable in time frame to both traders and investors.\"\n        }\n      ]\n    },\n    \"leverage_factor\": {\n      \"value\": [\n        1.25,\n        2.0,\n        3.0\n      ],\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 4,\n          \"quote\": \"In this paper, we focus on daily re-leveraging of the multiplier (ex: tracking 1.25x, 2x, or 3x the S&P 500 daily total return)\"\n        },\n        {\n          \"pdf_page\": 14,\n          \"quote\": \"the 1.25x, 2x and 3x LRS grow to over $270 million, $39 billion and $9 trillion respectively.\"\n        }\n      ]\n    },\n    \"selection\": {\n      \"value\": {\n        \"count\": 1,\n        \"direction_as_printed\": \"above moving average -> leveraged S&P 500; below moving average -> 3-month Treasury bills\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 11,\n          \"quote\": \"When the S&P 500 Index closes above its Moving Average, rotate into the S&P 500 and use leverage to magnify returns. When the S&P 500 Index closes below its Moving Average, rotate into Treasury bills to manage risk.\"\n        }\n      ]\n    },\n    \"rebalance\": {\n      \"value\": {\n        \"frequency\": \"daily re-leveraging / daily close evaluation\",\n        \"observation\": \"daily close\",\n        \"allocation_period\": null,\n        \"execution_price\": \"daily close\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 4,\n          \"quote\": \"In this paper, we focus on daily re-leveraging of the multiplier (ex: tracking 1.25x, 2x, or 3x the S&P 500 daily total return)\"\n        },\n        {\n          \"pdf_page\": 6,\n          \"quote\": \"We use daily closing prices of the total return series to calculate the Moving Average for the S&P 500.\"\n        },\n        {\n          \"pdf_page\": 11,\n          \"quote\": \"When the S&P 500 Index closes above its Moving Average...\"\n        }\n      ]\n    },\n    \"leverage_cost\": {\n      \"value\": \"1% per year\",\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 13,\n          \"quote\": \"From October 1928 through October 2015, a buy and hold strategy using leverage (with a 1% annual expense) significantly outperforms the unleveraged strategy.\"\n        },\n        {\n          \"pdf_page\": 14,\n          \"quote\": \"We will also assume for the purposes of this section a leverage fee of 1% per year, which approximates the current expense ratio for the largest leveraged ETFs.\"\n        }\n      ]\n    },\n    \"backtest\": {\n      \"value\": {\n        \"start_date\": \"October 1928\",\n        \"end_date\": \"October 2015\"\n      },\n      \"status\": \"stated\",\n      \"citations\": [\n        {\n          \"pdf_page\": 4,\n          \"quote\": \"Table 1: S&P 500 vs. Daily Leveraged S&P 500, Growth of $1 (October 1928 \\u2013 October 2015)\"\n        },\n        {\n          \"pdf_page\": 12,\n          \"quote\": \"Table 8: Unleveraged Buy and Hold versus Leveraged Rotation Strategies (Oct 1928 \\u2013 Oct 2015)\"\n        }\n      ]\n    }\n  },\n  \"issues\": [\n    {\n      \"id\": \"rebalance_exact_execution_timing_missing\",\n      \"kind\": \"missing\",\n      \"description\": \"The exact intraday or close execution timing (e.g., whether trades occur at the close on the signal day or at the open of the next day) is not explicitly detailed beyond stating daily closing prices are used.\",\n      \"fields\": [\n        \"rebalance\"\n      ],\n      \"citations\": [\n        {\n          \"pdf_page\": 6,\n          \"quote\": \"We use daily closing prices of the total return series to calculate the Moving Average for the S&P 500.\"\n        }\n      ]\n    }\n  ]\n}"
+}

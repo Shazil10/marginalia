@@ -1,0 +1,299 @@
+{
+  "_format": "paper_comparison_v1",
+  "source_sha256": "cc98d1403438958fcc1fb1786c4c9091466fe090552d55c4243a369ab00677c9",
+  "counts": {
+    "exact_match": 2,
+    "different": 4,
+    "missing": 22,
+    "unsupported_value": 1
+  },
+  "checks": [
+    {
+      "field": "universe",
+      "expected": [
+        "S&P 500 Index"
+      ],
+      "actual": [
+        "S&P 500 Index"
+      ],
+      "outcome": "exact_match",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "cash_asset",
+      "expected": "Treasury bills",
+      "actual": "3-month Treasury bills",
+      "outcome": "different",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "cash_maturity.value",
+      "expected": 3,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "cash_maturity.unit",
+      "expected": "months",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "moving_average.method",
+      "expected": "simple moving average",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "moving_average.window",
+      "expected": 200,
+      "actual": 200,
+      "outcome": "exact_match",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "moving_average.unit",
+      "expected": "days",
+      "actual": "trading days",
+      "outcome": "different",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "moving_average.tested_windows",
+      "expected": [
+        10,
+        20,
+        50,
+        100,
+        200
+      ],
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "moving_average.input",
+      "expected": "daily closing prices of total return series",
+      "actual": "daily closing prices of the total return series for the S&P 500",
+      "outcome": "different",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "entry",
+      "expected": "S&P 500 close above moving average -> leveraged S&P 500 exposure",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "exit",
+      "expected": "S&P 500 close below moving average -> Treasury bills",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "leverage.multipliers",
+      "expected": [
+        1.25,
+        2,
+        3
+      ],
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "leverage.reset_frequency",
+      "expected": "daily",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "leverage.single_selected_multiplier",
+      "expected": null,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "costs.leverage_fee_per_year",
+      "expected": 0.01,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "costs.fee_application_formula",
+      "expected": null,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "costs.transaction_cost_per_trade",
+      "expected": null,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "costs.slippage",
+      "expected": null,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "data.equity_series",
+      "expected": "S&P 500 Total Return Index (Gross Dividends)",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "data.equity_provider",
+      "expected": "Bloomberg",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "data.treasury_bill_provider",
+      "expected": "Kenneth French data library",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "data.includes_dividends_and_interest",
+      "expected": true,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "rebalance.frequency",
+      "expected": "daily signal observation and daily leverage reset",
+      "actual": "daily re-leveraging / daily close evaluation",
+      "outcome": "different",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "rebalance.execution_price",
+      "expected": null,
+      "actual": "daily close",
+      "outcome": "unsupported_value",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "rebalance.signal_to_fill_lag",
+      "expected": null,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "rebalance.equality_rule",
+      "expected": null,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "backtest.start_month",
+      "expected": "1928-10",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "backtest.end_month",
+      "expected": "2015-10",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "benchmarks",
+      "expected": [
+        "Unleveraged S&P 500 buy and hold",
+        "Constant daily leveraged S&P 500 buy and hold at 1.25x, 2x, 3x"
+      ],
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    }
+  ],
+  "reference_issue_checklist": [
+    {
+      "id": "execution_timing",
+      "description": "Close-based signal is stated; precise order timing, next-session lag and execution price are not specified. No same-close fills may be assumed.",
+      "assessment": "manual_review_required"
+    },
+    {
+      "id": "equality_initialization",
+      "description": "Close equal to moving average, initialization and warm-up conventions not fully stated.",
+      "assessment": "manual_review_required"
+    },
+    {
+      "id": "cost_accounting",
+      "description": "One percent annual leverage fee stated; exact daily fee accrual, borrowing/financing and transaction-cost/slippage amounts not specified.",
+      "assessment": "manual_review_required"
+    },
+    {
+      "id": "implementation_instruments",
+      "description": "Historical simulation uses index and bill series; executable ETF tickers or specific present-day instrument choice are not fixed. Do not substitute SPY/BIL as paper facts.",
+      "assessment": "manual_review_required"
+    }
+  ],
+  "extracted_issues": [
+    {
+      "id": "rebalance_exact_execution_timing_missing",
+      "kind": "missing",
+      "description": "The exact intraday or close execution timing (e.g., whether trades occur at the close on the signal day or at the open of the next day) is not explicitly detailed beyond stating daily closing prices are used.",
+      "fields": [
+        "rebalance"
+      ],
+      "citations": [
+        {
+          "pdf_page": 6,
+          "quote": "We use daily closing prices of the total return series to calculate the Moving Average for the S&P 500."
+        }
+      ]
+    }
+  ],
+  "status": "blocked",
+  "invalid_citations": 2,
+  "validation_findings": [
+    {
+      "code": "fill_price_without_trade_evidence",
+      "field": "rebalance.execution_price",
+      "outcome": "needs_review",
+      "message": "Cited text does not explicitly connect trade execution to claimed price; data frequency is insufficient.",
+      "citations": [
+        {
+          "pdf_page": 4,
+          "quote": "In this paper, we focus on daily re-leveraging of the multiplier (ex: tracking 1.25x, 2x, or 3x the S&P 500 daily total return)"
+        },
+        {
+          "pdf_page": 6,
+          "quote": "We use daily closing prices of the total return series to calculate the Moving Average for the S&P 500."
+        },
+        {
+          "pdf_page": 11,
+          "quote": "When the S&P 500 Index closes above its Moving Average..."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Exact field/value agreement only; alternate key names and equivalent wording require manual review.",
+    "Quote presence, semantic support, issue recall and assumption labels need separate review.",
+    "No aggregate accuracy score; development-paper result does not establish generalization."
+  ]
+}

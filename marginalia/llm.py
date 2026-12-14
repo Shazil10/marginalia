@@ -1,4 +1,4 @@
-"""Nebius Token Factory LLM client with cost-aware model tiering.
+"""OpenAI-compatible LLM client with explicit provider selection.
 
 Two tiers:
 
@@ -10,6 +10,10 @@ Two tiers:
 The two models live behind different Token Factory base URLs, so each tier has
 its own configured client. All values can be overridden via environment
 variables, so swapping models/keys never requires code changes.
+
+Set LLM_PROVIDER=gemini and GEMINI_API_KEY to use Gemini instead. Both tiers
+use GEMINI_MODEL (default gemini-3.5-flash-lite); Gemini never falls back to
+Nebius or a different model. Free-tier billing is managed in Google AI Studio.
 """
 
 from __future__ import annotations
@@ -62,22 +66,38 @@ _clients = {}  # tier -> OpenAI client (lazy, cached)
 
 
 def _resolve(tier: ModelTier):
+    provider = _provider()
+    if provider == "gemini":
+        return (
+            os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
+            "https://generativelanguage.googleapis.com/v1beta/openai/",
+        )
     model_var, model_def, base_var, base_def = _TIER_DEFAULTS[tier]
     model = os.getenv(model_var, model_def)
     base_url = os.getenv(base_var, base_def)
     return model, base_url
 
 
+def _provider() -> str:
+    provider = os.getenv("LLM_PROVIDER", "nebius").strip().lower()
+    if provider not in {"nebius", "gemini"}:
+        raise LLMError(f"Unsupported LLM_PROVIDER: {provider}")
+    return provider
+
+
 def get_client(tier: ModelTier = ModelTier.FAST):
     """Return (and cache) a configured OpenAI-compatible client for a tier."""
-    if tier in _clients:
-        return _clients[tier]
+    provider = _provider()
+    cache_key = (provider, tier)
+    if cache_key in _clients:
+        return _clients[cache_key]
 
     from openai import OpenAI
 
-    api_key = os.getenv("NEBIUS_API_KEY")
+    key_name = "GEMINI_API_KEY" if provider == "gemini" else "NEBIUS_API_KEY"
+    api_key = os.getenv(key_name)
     if not api_key:
-        raise LLMError("NEBIUS_API_KEY not found in environment / .env")
+        raise LLMError(f"{key_name} not found in environment / .env")
 
     _, base_url = _resolve(tier)
     client = OpenAI(
@@ -86,7 +106,7 @@ def get_client(tier: ModelTier = ModelTier.FAST):
         timeout=_REQUEST_TIMEOUT,
         max_retries=2,
     )
-    _clients[tier] = client
+    _clients[cache_key] = client
     return client
 
 
@@ -102,6 +122,7 @@ def chat(
     tier: ModelTier = ModelTier.FAST,
     temperature: float = 0.1,
     max_tokens: Optional[int] = 4096,
+    response_format: Optional[dict] = None,
 ) -> str:
     """Single-turn chat completion. Returns cleaned text content.
 
@@ -114,6 +135,7 @@ def chat(
     last_err: Optional[Exception] = None
     for attempt in range(1, _MAX_RETRIES + 1):
         try:
+            extra = {"response_format": response_format} if response_format else {}
             resp = client.chat.completions.create(
                 model=model,
                 messages=[
@@ -122,6 +144,7 @@ def chat(
                 ],
                 temperature=temperature,
                 max_tokens=max_tokens,
+                **extra,
             )
             content = resp.choices[0].message.content or ""
             return _strip_reasoning(content)
@@ -145,6 +168,13 @@ def chat_with_escalation(
     ``validate`` is an optional callable ``str -> bool``. If provided and the FAST
     result fails it, the POWER tier is tried. Returns the best available text.
     """
+    if _provider() == "gemini":
+        text = chat(system, user, tier=ModelTier.FAST,
+                    temperature=temperature, max_tokens=max_tokens)
+        if validate is not None and not validate(text):
+            raise LLMError("Gemini output failed validation; no model fallback configured")
+        return text
+
     fast_text = None
     try:
         fast_text = chat(system, user, tier=ModelTier.FAST,
