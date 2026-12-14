@@ -1,0 +1,31 @@
+{
+  "_paper": "data/papers/tactical.pdf",
+  "_title": "A Quantitative Approach to Tactical Asset Allocation — Mebane T. Faber (2006/2013)",
+  "_notes": "Classic SMA(10) timing: hold asset if above 10-month SMA, else T-bills. Five-asset class rotation.",
+
+  "strategy_name": "Faber Tactical Asset Allocation",
+  "template": "time_series_momentum",
+  "universe": ["SPY", "EFA", "BND", "VNQ", "DBC"],
+  "benchmark": "SPY",
+  "safe_asset": "BIL",
+  "rebalance": "monthly",
+  "parameters": {
+    "lookback": 200,
+    "sma_window": 200
+  },
+  "source_paper": "Faber 2006",
+  "strategy_type": "trend_following",
+
+  "_key_fields": {
+    "template": "time_series_momentum (SMA timing filter per asset)",
+    "universe": ["SPY", "EFA", "BND", "VNQ", "DBC"],
+    "rebalance": "monthly",
+    "lookback": "~200 trading days (10 months)",
+    "sma_window": "~200 trading days (10 months)"
+  },
+
+  "_acceptable_alternatives": {
+    "universe": "Any set of 5 broad asset-class ETFs (US stocks, intl stocks, bonds, REITs, commodities) is acceptable.",
+    "template": "sector_rotation is a defensible alternative classification"
+  }
+}

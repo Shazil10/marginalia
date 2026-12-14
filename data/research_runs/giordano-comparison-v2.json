@@ -1,0 +1,639 @@
+{
+  "_format": "paper_comparison_v1",
+  "source_sha256": "ae1410d9d65ac87b96e21db851fed74e4cf268d77370f2f64faeda5217756b0f",
+  "counts": {
+    "exact_match": 13,
+    "different": 10,
+    "missing": 40,
+    "unsupported_value": 3,
+    "unknown_preserved": 4
+  },
+  "checks": [
+    {
+      "field": "universe",
+      "expected": [
+        "VV",
+        "IJH",
+        "IJR",
+        "EFA",
+        "EEM",
+        "RWR",
+        "DBC",
+        "VAW",
+        "AGG",
+        "TIP",
+        "IGOV",
+        "SHY"
+      ],
+      "actual": [
+        "VV",
+        "IJH",
+        "IJR",
+        "EFA",
+        "EEM",
+        "RWR",
+        "DBC",
+        "VAW",
+        "AGG",
+        "TIP",
+        "IGOV",
+        "SHY"
+      ],
+      "outcome": "exact_match",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "cash_asset",
+      "expected": "SHY",
+      "actual": "iShares 1-3 Year Treasury Bond ETF - SHY",
+      "outcome": "different",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "ranked_assets",
+      "expected": [
+        "VV",
+        "IJH",
+        "IJR",
+        "EFA",
+        "EEM",
+        "RWR",
+        "DBC",
+        "VAW",
+        "AGG",
+        "TIP",
+        "IGOV"
+      ],
+      "actual": [
+        "VV",
+        "IJH",
+        "IJR",
+        "EFA",
+        "EEM",
+        "RWR",
+        "DBC",
+        "VAW",
+        "AGG",
+        "TIP",
+        "IGOV"
+      ],
+      "outcome": "exact_match",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "momentum.symbol",
+      "expected": "M",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "momentum.operation",
+      "expected": "rate_of_change",
+      "actual": "Rate of Change (ROC)",
+      "outcome": "different",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "momentum.window",
+      "expected": 4,
+      "actual": 4,
+      "outcome": "exact_match",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "momentum.unit",
+      "expected": "months",
+      "actual": "months",
+      "outcome": "exact_match",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "momentum.input",
+      "expected": "daily returns",
+      "actual": "daily returns",
+      "outcome": "exact_match",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "volatility.symbol",
+      "expected": "V",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "volatility.operation",
+      "expected": "proprietary_modified_GARCH",
+      "actual": "edited version of GARCH Model optimized using RiskMetrics database through daily variance estimations",
+      "outcome": "different",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "volatility.input",
+      "expected": "daily OHLC",
+      "actual": "OHLC Daily data",
+      "outcome": "different",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "volatility.lambda",
+      "expected": 0.94,
+      "actual": 0.94,
+      "outcome": "exact_match",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "volatility.smoothing_days",
+      "expected": 10,
+      "actual": 10,
+      "outcome": "exact_match",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "volatility.recurrence",
+      "expected": null,
+      "actual": "daily",
+      "outcome": "unsupported_value",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "volatility.smoothing_method",
+      "expected": null,
+      "actual": "smoothed variant",
+      "outcome": "unsupported_value",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "correlation.symbol",
+      "expected": "C",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "correlation.operation",
+      "expected": "average_relative_correlations",
+      "actual": "average correlation across the ETFs",
+      "outcome": "different",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "correlation.window",
+      "expected": 4,
+      "actual": 4,
+      "outcome": "exact_match",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "correlation.unit",
+      "expected": "months",
+      "actual": "months",
+      "outcome": "exact_match",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "correlation.input",
+      "expected": "daily returns",
+      "actual": "daily returns",
+      "outcome": "exact_match",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "correlation.exact_formula",
+      "expected": null,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "atr_bands.atr_periods",
+      "expected": 42,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "atr_bands.upper",
+      "expected": "ATR(42) + highest_close(63)",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "atr_bands.lower_as_printed",
+      "expected": "ATR(42) + highest_low(105)",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "atr_bands.lower_confirmed",
+      "expected": false,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "atr_state.symbol",
+      "expected": "T",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "atr_state.high_above_upper",
+      "expected": 2,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "atr_state.low_below_lower",
+      "expected": -2,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "atr_state.effective",
+      "expected": "following session",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "atr_state.initial_state",
+      "expected": null,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "atr_state.simultaneous_crossing_priority",
+      "expected": null,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "atr_state.band_observation_lag",
+      "expected": null,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "atr_role",
+      "expected": "Contribution to total rank; not a standalone entry/exit or short-position instruction.",
+      "actual": "contribution factor to the Ranking Model through its coexistence with Absolute Momentum (M), Volatility Model (V) and Average Correlation Momentum (C)",
+      "outcome": "different",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "ranking.range",
+      "expected": [
+        1,
+        11
+      ],
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "ranking.M_order_as_printed",
+      "expected": "ascending",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "ranking.V_order_as_printed",
+      "expected": "descending",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "ranking.C_order_as_printed",
+      "expected": "descending",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "ranking.resolved_numeric_orientation",
+      "expected": null,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "composite_score.expression",
+      "expected": "(wM*Rank(M)+wV*Rank(V)+wC*Rank(C)-T)+M/x",
+      "actual": "TOTAL RANK = (wM*Rank(M)+wV*Rank(V)+wC*Rank(C)-T)+M/x",
+      "outcome": "different",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "composite_score.wM",
+      "expected": null,
+      "actual": null,
+      "outcome": "unknown_preserved",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "composite_score.wV",
+      "expected": null,
+      "actual": null,
+      "outcome": "unknown_preserved",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "composite_score.wC",
+      "expected": null,
+      "actual": null,
+      "outcome": "unknown_preserved",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "composite_score.x",
+      "expected": null,
+      "actual": null,
+      "outcome": "unknown_preserved",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "selection.count",
+      "expected": 5,
+      "actual": 5,
+      "outcome": "exact_match",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "selection.direction_as_printed",
+      "expected": "lowest_total_rank",
+      "actual": "lowest Total Rank",
+      "outcome": "different",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "eligibility.include_if",
+      "expected": "M > 0",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "eligibility.otherwise",
+      "expected": "replace selected allocation with SHY",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "eligibility.replacement_not_refill",
+      "expected": true,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "all_cash",
+      "expected": "100% cash when all five selected ETFs have negative momentum",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "rebalance.frequency",
+      "expected": "monthly",
+      "actual": "monthly",
+      "outcome": "exact_match",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "rebalance.observation",
+      "expected": "last session of current month",
+      "actual": "last value of the month / last session of the current month",
+      "outcome": "different",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "rebalance.allocation_period",
+      "expected": "following month",
+      "actual": "following month",
+      "outcome": "exact_match",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "rebalance.execution_price",
+      "expected": null,
+      "actual": "end-of-day",
+      "outcome": "unsupported_value",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "snapshot_weights.date",
+      "expected": "2017-11-28",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "snapshot_weights.weights.VV",
+      "expected": 0.2,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "snapshot_weights.weights.IJH",
+      "expected": 0.2,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "snapshot_weights.weights.EFA",
+      "expected": 0.2,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "snapshot_weights.weights.DBC",
+      "expected": 0.2,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "snapshot_weights.weights.VAW",
+      "expected": 0.2,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "missing"
+    },
+    {
+      "field": "data.provider",
+      "expected": "Yahoo! Finance",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "data.frequency",
+      "expected": "end_of_day",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "data.historical_interpolation",
+      "expected": true,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "data.replacement_series",
+      "expected": null,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "data.adjustment_policy",
+      "expected": null,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "backtest.start_month",
+      "expected": "2004-07",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "backtest.end_month",
+      "expected": "2017-11",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "backtest.currency",
+      "expected": "USD",
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "backtest.transaction_costs_included",
+      "expected": false,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "backtest.management_fees_included",
+      "expected": false,
+      "actual": null,
+      "outcome": "missing",
+      "extracted_fact_status": "stated"
+    },
+    {
+      "field": "benchmarks",
+      "expected": [
+        "Salient Risk Parity Index (10% volatility target)",
+        "Core 7Twelve Portfolio",
+        "SPDR S&P 500 ETF"
+      ],
+      "actual": [
+        "Salient Risk Parity Index, managed by a Risk Parity portfolio with 10% Volatility Targeting",
+        "Core 7Twelve Portfolio",
+        "SPDR S&P 500 ETF"
+      ],
+      "outcome": "different",
+      "extracted_fact_status": "stated"
+    }
+  ],
+  "reference_issue_checklist": [
+    {
+      "id": "rank_direction",
+      "description": "Text gives higher numeric ranks to stronger momentum/lower volatility/lower correlation, but formula adds rank terms and selects lowest totals. Figures 12/14/16 appear to use different numeric ordering. Do not silently reverse ranks or selection. Weight signs are also unspecified.",
+      "assessment": "manual_review_required"
+    },
+    {
+      "id": "lower_band",
+      "description": "Methodology says highest low over 105 periods; later prose describes lower band using session highs. Preserve both; implementation requires clarification.",
+      "assessment": "manual_review_required"
+    },
+    {
+      "id": "score_coefficients",
+      "description": "No numeric values found for wM, wV, wC or x in supplied PDF; signs, scale of M and tie behavior not fully specified. Definitions are not values.",
+      "assessment": "manual_review_required"
+    },
+    {
+      "id": "volatility_recurrence",
+      "description": "Modified GARCH, lambda 0.94, daily OHLC and 10-day smoothing stated; exact recurrence, initialization, OHLC transformation and smoothing method absent. Do not substitute standard deviation or assume EWMA equivalence.",
+      "assessment": "manual_review_required"
+    },
+    {
+      "id": "indicator_conventions",
+      "description": "Month-to-session conversion, return definition, correlation estimator/averaging set including self/cash, missing-data treatment, ATR smoothing and warm-up not fully specified.",
+      "assessment": "manual_review_required"
+    },
+    {
+      "id": "atr_timing",
+      "description": "Following-session state change stated. Band lag, simultaneous crossings, initial state and explicit persistence rule absent; current-bar bands can introduce impossible or ambiguous comparisons.",
+      "assessment": "manual_review_required"
+    },
+    {
+      "id": "allocation_weights",
+      "description": "Table 2 shows five 20% positions; figures show allocation history. General equal-slot weighting plausible but not fully stated as algorithm. Preserve as inference.",
+      "assessment": "manual_review_required"
+    },
+    {
+      "id": "fills_and_data",
+      "description": "Exact fill prices, dividend/split adjustments, interpolated source series and splice rules absent. Reproducing historical performance requires those data choices.",
+      "assessment": "manual_review_required"
+    }
+  ],
+  "extracted_issues": [
+    {
+      "id": "missing_weights_and_scaling_parameters",
+      "kind": "missing",
+      "description": "The weights wM, wV, wC and the scaling parameter x in the TOTAL RANK formula are not defined or given numerical values in the text.",
+      "fields": [
+        "composite_score"
+      ],
+      "citations": [
+        {
+          "pdf_page": 16,
+          "quote": "TOTAL RANK = (wM*Rank(M)+wV*Rank(V)+wC*Rank(C)-T)+M/x"
+        }
+      ]
+    },
+    {
+      "id": "missing_general_weights",
+      "kind": "missing",
+      "description": "The general portfolio allocation weights assigned to each of the selected 5 ETFs once they pass the absolute momentum filter are not stated in the text.",
+      "fields": [
+        "general_weights",
+        "selection"
+      ],
+      "citations": []
+    }
+  ],
+  "status": "blocked",
+  "invalid_citations": 2,
+  "limitations": [
+    "Exact field/value agreement only; alternate key names and equivalent wording require manual review.",
+    "Quote presence, semantic support, issue recall and assumption labels need separate review.",
+    "No aggregate accuracy score; development-paper result does not establish generalization."
+  ]
+}

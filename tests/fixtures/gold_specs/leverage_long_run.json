@@ -1,0 +1,30 @@
+{
+  "_paper": "data/papers/leverage_long_run.pdf",
+  "_title": "Leverage for the Long Run — Gayed & Bilello (2016 Dow Award)",
+  "_notes": "Use leverage when market above its MA, deleverage (T-bills) when below. Core idea is SMA timing on broad equity.",
+
+  "strategy_name": "Leverage for the Long Run",
+  "template": "time_series_momentum",
+  "universe": ["SPY"],
+  "benchmark": "SPY",
+  "safe_asset": "BIL",
+  "rebalance": "daily",
+  "parameters": {
+    "lookback": 200,
+    "sma_window": 200
+  },
+  "source_paper": "Gayed & Bilello 2016",
+  "strategy_type": "trend_following",
+
+  "_key_fields": {
+    "template": "time_series_momentum (MA timing filter: in market or in T-bills)",
+    "universe": ["SPY"],
+    "rebalance": "daily (MA checked daily)",
+    "sma_window": "200-day moving average"
+  },
+
+  "_acceptable_alternatives": {
+    "rebalance": "weekly or monthly also acceptable; paper focuses on daily MA check",
+    "template": "dual_momentum is a defensible alternative (single asset + absolute momentum)"
+  }
+}

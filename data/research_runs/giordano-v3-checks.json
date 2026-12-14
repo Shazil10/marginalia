@@ -1,0 +1,99 @@
+{
+  "source_sha256": "ae1410d9d65ac87b96e21db851fed74e4cf268d77370f2f64faeda5217756b0f",
+  "input": "giordano-gemini-v2.json",
+  "new_model_calls": 0,
+  "findings": [
+    {
+      "code": "recurrence_not_formula",
+      "field": "volatility.recurrence",
+      "outcome": "needs_review",
+      "message": "Recurrence lacks mathematical update detail; frequency/name alone cannot specify calculation.",
+      "citations": [
+        {
+          "pdf_page": 10,
+          "quote": "The Volatility Model optimizes the GARCH model using the RiskMetrics database of J. P. Morgan, through daily variance estimations (\u03bb=0.94)."
+        },
+        {
+          "pdf_page": 10,
+          "quote": "The Volatility Model uses OHLC Daily data for calculation."
+        },
+        {
+          "pdf_page": 12,
+          "quote": "(V) Volatility Model: volatility measure calculated with a generalised auto-regressive model. A 10-day smoothed variant will be used. The algorithm is calculated on daily OHLC data."
+        }
+      ]
+    },
+    {
+      "code": "smoothing_not_method",
+      "field": "volatility.smoothing_method",
+      "outcome": "needs_review",
+      "message": "Generic smoothing wording does not specify calculable smoothing method.",
+      "citations": [
+        {
+          "pdf_page": 10,
+          "quote": "The Volatility Model optimizes the GARCH model using the RiskMetrics database of J. P. Morgan, through daily variance estimations (\u03bb=0.94)."
+        },
+        {
+          "pdf_page": 10,
+          "quote": "The Volatility Model uses OHLC Daily data for calculation."
+        },
+        {
+          "pdf_page": 12,
+          "quote": "(V) Volatility Model: volatility measure calculated with a generalised auto-regressive model. A 10-day smoothed variant will be used. The algorithm is calculated on daily OHLC data."
+        }
+      ]
+    },
+    {
+      "code": "fill_price_without_trade_evidence",
+      "field": "rebalance.execution_price",
+      "outcome": "needs_review",
+      "message": "Cited text does not explicitly connect trade execution to claimed price; data frequency is insufficient.",
+      "citations": [
+        {
+          "pdf_page": 12,
+          "quote": "Although the algorithms application is daily, classification is done on a monthly basis, taking the last value of the month."
+        },
+        {
+          "pdf_page": 17,
+          "quote": "The Ranking Model in the last session of the current month determines the allocation of the following month."
+        },
+        {
+          "pdf_page": 17,
+          "quote": "The database is end-of-day and it is downloaded from Yahoo! Finance."
+        }
+      ]
+    },
+    {
+      "code": "ranking_orientation_conflict",
+      "field": "ranking",
+      "outcome": "needs_review",
+      "message": "Higher numeric rank described as favorable, but lowest rank selected. Check score signs, weights and numeric orientation together.",
+      "citations": [
+        {
+          "pdf_page": 12,
+          "quote": "greater the momentum of an asset is, greater are the profitability and the rank"
+        },
+        {
+          "pdf_page": 16,
+          "quote": "Only the 5 ETFs with the lowest Total Rank"
+        }
+      ]
+    },
+    {
+      "code": "band_definition_conflict",
+      "field": "atr_bands",
+      "outcome": "needs_review",
+      "message": "Lower band described using both lows and highs. Definitions need clarification; neither is silently selected.",
+      "citations": [
+        {
+          "pdf_page": 7,
+          "quote": "Lower Band = 42 periods ATR + Highest Low"
+        },
+        {
+          "pdf_page": 11,
+          "quote": "Lower Band, consisting of market sessions highs"
+        }
+      ]
+    }
+  ]
+}

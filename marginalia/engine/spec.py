@@ -87,6 +87,31 @@ class StrategySpec(BaseModel):
     strategy_type: str = "other"
     notes: str = ""
 
+    # Citation / confidence — additive, all optional, default empty.
+    # Existing callers that don't supply these fields are unaffected.
+    evidence: Dict[str, str] = Field(
+        default_factory=dict,
+        description="Maps field name (e.g. 'lookback', 'universe') to a short verbatim quote from the paper.",
+    )
+    field_confidence: Dict[str, float] = Field(
+        default_factory=dict,
+        description="0-1 confidence per field. Absent key = not assessed.",
+    )
+    assumptions: List[str] = Field(
+        default_factory=list,
+        description="Things the model inferred that the paper did not state explicitly.",
+    )
+    unknowns: List[str] = Field(
+        default_factory=list,
+        description="Information the paper should have stated but did not.",
+    )
+    overall_confidence: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=1.0,
+        description="Model's overall confidence that this spec faithfully represents the paper.",
+    )
+
     model_config = {"use_enum_values": False, "extra": "ignore"}
 
     # -- field-level cleaning ------------------------------------------------
@@ -131,6 +156,53 @@ class StrategySpec(BaseModel):
                 # skip non-numeric params rather than blowing up the whole spec
                 continue
         return out
+
+    @field_validator("evidence", mode="before")
+    @classmethod
+    def _coerce_evidence(cls, v):
+        if v is None:
+            return {}
+        if not isinstance(v, dict):
+            return {}
+        return {str(k): str(val)[:500] for k, val in v.items() if val}
+
+    @field_validator("field_confidence", mode="before")
+    @classmethod
+    def _coerce_field_confidence(cls, v):
+        if v is None:
+            return {}
+        if not isinstance(v, dict):
+            return {}
+        out = {}
+        for k, val in v.items():
+            try:
+                c = float(val)
+                out[str(k)] = max(0.0, min(c, 1.0))
+            except (TypeError, ValueError):
+                continue
+        return out
+
+    @field_validator("assumptions", "unknowns", mode="before")
+    @classmethod
+    def _coerce_string_list(cls, v):
+        if v is None:
+            return []
+        if isinstance(v, str):
+            return [v]
+        if not isinstance(v, (list, tuple)):
+            return []
+        return [str(x).strip() for x in v if x and str(x).strip()]
+
+    @field_validator("overall_confidence", mode="before")
+    @classmethod
+    def _coerce_overall_confidence(cls, v):
+        if v is None:
+            return 0.0
+        try:
+            c = float(v)
+            return max(0.0, min(c, 1.0))
+        except (TypeError, ValueError):
+            return 0.0
 
     @field_validator("parameter_ranges", mode="before")
     @classmethod
@@ -202,6 +274,11 @@ class StrategySpec(BaseModel):
 
     def int_param(self, key: str, default: int = 0) -> int:
         return int(round(self.parameters.get(key, default)))
+
+    @property
+    def is_low_confidence(self) -> bool:
+        """True when the extraction agent is not confident in this spec."""
+        return self.overall_confidence > 0.0 and self.overall_confidence < 0.4
 
 
 def default_parameters(template: StrategyTemplate) -> Dict[str, float]:

@@ -1,0 +1,33 @@
+{
+  "_paper": "data/papers/quantmentals.pdf",
+  "_title": "Quantamentals — Cain & Connors (2020 Dow Award)",
+  "_notes": "Combines fundamental (earnings) and technical (RSI-based mean reversion) signals on US equities. Core tradeable signal is RSI mean-reversion on a universe filtered by fundamentals.",
+
+  "strategy_name": "Quantamentals",
+  "template": "mean_reversion_rsi",
+  "universe": ["SPY", "QQQ", "IWM"],
+  "benchmark": "SPY",
+  "safe_asset": "BIL",
+  "rebalance": "daily",
+  "parameters": {
+    "rsi_window": 3,
+    "oversold": 10,
+    "overbought": 70
+  },
+  "source_paper": "Cain & Connors 2020",
+  "strategy_type": "mean_reversion",
+
+  "_key_fields": {
+    "template": "mean_reversion_rsi (RSI-based entry/exit on fundamentally filtered stocks)",
+    "universe": "US equities / ETFs (paper tests on individual stocks and indices)",
+    "rsi_window": "short-period RSI (2-3 day)",
+    "oversold": "low RSI threshold ~5-10",
+    "overbought": "high RSI threshold ~60-70"
+  },
+
+  "_acceptable_alternatives": {
+    "universe": "Individual US stocks (S&P 500 members) also valid; ETFs are a simplified proxy.",
+    "template": "No strong alternative; the RSI mean-reversion is the core mechanism.",
+    "rsi_window": "2 is also acceptable (Connors RSI uses 2-3)"
+  }
+}

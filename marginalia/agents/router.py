@@ -29,6 +29,7 @@ from typing import Callable, Dict, List, Optional
 
 from marginalia import llm
 from marginalia.engine.registry import TemplateRegistry, get_registry
+from marginalia.utils.json_repair import parse_llm_json
 
 # Below this confidence we do not trust the match enough to backtest it.
 MIN_CONFIDENCE = 0.45
@@ -96,17 +97,10 @@ Rules:
 
 
 def _extract_json(text: str) -> dict:
-    text = text.strip()
-    fence = re.search(r"```(?:json)?\s*(.*?)\s*```", text, re.DOTALL)
-    if fence:
-        text = fence.group(1).strip()
-    match = re.search(r"\{.*\}", text, re.DOTALL)
-    if not match:
-        raise RouterError("No JSON object found in router output")
     try:
-        return json.loads(match.group(0))
-    except json.JSONDecodeError as exc:
-        raise RouterError(f"Invalid JSON from router: {exc}") from exc
+        return parse_llm_json(text)
+    except ValueError as exc:
+        raise RouterError(str(exc)) from exc
 
 
 def _coerce_decision(data: dict, registry: TemplateRegistry) -> RouteDecision:
@@ -178,6 +172,10 @@ def route_paper(
     if not paper_text or len(paper_text.strip()) < 50:
         raise RouterError("Paper text is empty or too short to classify")
 
+    # Router needs less text than extraction — first ~8k is plenty for classification.
+    ROUTER_TEXT_BUDGET = 8_000
+    prompt_text = paper_text[:ROUTER_TEXT_BUDGET]
+
     registry = registry or get_registry()
     system = _system_prompt(registry)
 
@@ -190,7 +188,7 @@ def route_paper(
 
     if chat_fn is None:
         raw = llm.chat_with_escalation(
-            system, f"Paper text:\n{paper_text}",
+            system, f"Paper text:\n{prompt_text}",
             validate=_validate, temperature=0.1, max_tokens=1024,
         )
     else:

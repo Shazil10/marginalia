@@ -1,0 +1,31 @@
+{
+  "_paper": "data/papers/short_term.pdf",
+  "_title": "Time Series Reversal: A Payment Cycle Friction — Graziani (2024)",
+  "_notes": "1-month time-series reversal in US equities driven by end-of-month payment cycle friction. Cross-sectional momentum variant (rank by prior month reversal, buy losers). Closest template is mean_reversion_rsi or cross_sectional_momentum.",
+
+  "strategy_name": "Payment Cycle Reversal",
+  "template": "mean_reversion_rsi",
+  "universe": ["SPY", "QQQ", "IWM"],
+  "benchmark": "SPY",
+  "safe_asset": "BIL",
+  "rebalance": "monthly",
+  "parameters": {
+    "rsi_window": 14,
+    "oversold": 30,
+    "overbought": 70
+  },
+  "source_paper": "Graziani 2024",
+  "strategy_type": "mean_reversion",
+
+  "_key_fields": {
+    "template": "mean_reversion_rsi is closest fit (1-month reversal = buy oversold, sell overbought). cross_sectional_momentum (buy prior losers) also defensible.",
+    "universe": "US equities — paper uses aggregate market and individual stocks",
+    "rebalance": "monthly (reversal is a 1-month phenomenon)"
+  },
+
+  "_acceptable_alternatives": {
+    "template": "cross_sectional_momentum is equally valid (rank by prior 1-month return, buy bottom decile). The paper's mechanism doesn't map perfectly to any template.",
+    "universe": "Any broad US equity ETF set is acceptable.",
+    "parameters": "Default RSI params are acceptable since the paper does not specify RSI-based parameters directly."
+  }
+}
